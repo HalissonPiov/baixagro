@@ -9,13 +9,15 @@
   --green-soft: #e4ece2;
   --navy: #030029;
   --sand: #a7875b;
+  /* Areia escurecida para texto e selos sobre fundo claro: contraste de 5:1 no creme. */
+  --sand-text: #7d6239;
   --cream: #f6f1e7;
   --paper: #fffdf8;
   --white: #ffffff;
   --danger: #b4432f;
   --amber: #c98a1b;
   --line: #d9d4c8;
-  --muted: #696878;
+  --muted: #5f5e6e;
   --shadow: 0 12px 35px rgba(3, 0, 41, 0.08);
   /* Linhas e superfícies (auditoria 12/2026: substituem hex repetidos). */
   --line-soft: #ded8cd;
@@ -563,7 +565,7 @@
   gap: 5px;
 }
 .sale-result-list span em {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.7);
   flex-basis: 100%;
   font-size: var(--text-xs);
   font-style: normal;
@@ -602,7 +604,7 @@
   font-size: var(--text-xs);
 }
 .simulation-seal {
-  background: var(--sand);
+  background: var(--sand-text);
   border-radius: var(--radius-pill);
   color: white;
   display: inline-flex;
@@ -647,8 +649,8 @@
   font-size: 28px;
 }
 .offer-card header > strong i {
-  color: var(--sand);
-  font-size: 0.55em;
+  color: var(--sand-text);
+  font-size: max(var(--text-xs), 0.55em);
   font-style: normal;
 }
 .offer-card > p {
@@ -1856,7 +1858,7 @@ button:disabled {
   color: var(--muted);
 }
 .expense-total strong {
-  color: var(--amber);
+  color: var(--amber-dark);
 }
 .donut-layout {
   align-items: center;
@@ -1903,7 +1905,7 @@ button:disabled {
   font-size: 21px;
 }
 .donut strong i {
-  color: var(--sand);
+  color: var(--sand-text);
   font-size: 12px;
   font-style: normal;
 }
@@ -4640,7 +4642,7 @@ button:disabled {
   margin: 3px 0 0;
 }
 .herd-card dd i {
-  color: var(--sand);
+  color: var(--sand-text);
   font-size: var(--text-xs);
   font-style: normal;
   vertical-align: 3px;
@@ -4862,7 +4864,7 @@ button:disabled {
   margin-bottom: 25px;
 }
 .form-section__heading > span {
-  color: var(--sand);
+  color: var(--sand-text);
   font-family: var(--font-title);
   font-size: 15px;
   font-weight: 800;
@@ -5106,13 +5108,13 @@ button:disabled {
 .panel-highlight strong i,
 .lot-panel-grid strong i,
 .break-even strong i {
-  color: var(--sand);
-  font-size: 0.55em;
+  color: var(--sand-text);
+  font-size: max(var(--text-xs), 0.55em);
   font-style: normal;
   vertical-align: 25%;
 }
 .lot-numbers small {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.7);
   font-size: var(--text-xs);
 }
 .lot-numbers .positive strong {
@@ -5852,7 +5854,7 @@ button:disabled {
 }
 .cost-tabs b {
   align-items: center;
-  background: var(--sand);
+  background: var(--sand-text);
   border-radius: var(--radius-pill);
   color: white;
   display: inline-flex;
@@ -5892,8 +5894,8 @@ button:disabled {
 .cost-summary strong i,
 .projection-hero h2 i,
 .entry-detail__value i {
-  color: var(--sand);
-  font-size: 0.55em;
+  color: var(--sand-text);
+  font-size: max(var(--text-xs), 0.55em);
   font-style: normal;
   vertical-align: 24%;
 }
@@ -6041,7 +6043,7 @@ button:disabled {
   white-space: nowrap;
 }
 .entry-row > b i {
-  color: var(--sand);
+  color: var(--sand-text);
   font-style: normal;
 }
 .entry-row > svg {
@@ -6928,7 +6930,7 @@ button:disabled {
 }
 .receipt-aside > p {
   align-items: center;
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.7);
   display: flex;
   font-size: var(--text-xs);
   gap: 5px;
@@ -6948,7 +6950,7 @@ button:disabled {
   margin-bottom: 22px;
 }
 .purchase-step-heading > span {
-  color: var(--sand);
+  color: var(--sand-text);
   font-family: var(--font-title);
   font-size: 15px;
   font-weight: 800;
@@ -7088,7 +7090,7 @@ button:disabled {
   font-size: var(--text-xs);
 }
 .read-banner b {
-  background: var(--sand);
+  background: var(--sand-text);
   border-radius: var(--radius-pill);
   color: white;
   font-size: var(--text-xs);
@@ -7136,7 +7138,7 @@ button:disabled {
   justify-content: space-between;
 }
 .item-editor__top > span {
-  color: var(--sand);
+  color: var(--sand-text);
   font-size: var(--text-xs);
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -7464,7 +7466,7 @@ button:disabled {
   gap: 4px;
 }
 .review-total small {
-  color: var(--amber);
+  color: var(--amber-dark);
   font-size: var(--text-xs);
 }
 .review-total strong {
@@ -8444,8 +8446,8 @@ button:disabled {
 }
 .financial-kpis strong i,
 .balance-panel > strong i {
-  color: var(--sand);
-  font-size: 0.55em;
+  color: var(--sand-text);
+  font-size: max(var(--text-xs), 0.55em);
   font-style: normal;
   vertical-align: 25%;
 }
@@ -8869,8 +8871,8 @@ button:disabled {
   margin: 10px 0 6px;
 }
 .sales-summary strong i {
-  color: var(--sand);
-  font-size: 0.55em;
+  color: var(--sand-text);
+  font-size: max(var(--text-xs), 0.55em);
   font-style: normal;
   vertical-align: 24%;
 }
@@ -9039,7 +9041,7 @@ button:disabled {
   gap: 11px;
 }
 .sim-section__heading > span {
-  color: var(--sand);
+  color: var(--sand-text);
   font-family: var(--font-title);
   font-size: 13px;
   font-weight: 800;
@@ -9164,7 +9166,7 @@ button:disabled {
   margin: 6px 0 3px;
 }
 .simulation-primary span {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.7);
   font-size: var(--text-xs);
 }
 .simulation-numbers {
@@ -9199,7 +9201,7 @@ button:disabled {
 .source-tag {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-pill);
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.7);
   font-size: var(--text-xs);
   padding: 3px 5px;
 }
@@ -9226,7 +9228,7 @@ button:disabled {
   width: 100%;
 }
 .quote-slider > small {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.7);
   display: flex;
   font-size: var(--text-xs);
   justify-content: space-between;
@@ -9245,7 +9247,7 @@ button:disabled {
 }
 .simulation-output > p {
   align-items: center;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.7);
   display: flex;
   font-size: var(--text-xs);
   gap: 5px;
@@ -9423,7 +9425,7 @@ button:disabled {
   width: 48px;
 }
 .favorite.active {
-  background: var(--sand);
+  background: var(--sand-text);
 }
 .favorite svg {
   width: 18px;
@@ -9443,8 +9445,8 @@ button:disabled {
   margin: 5px 0;
 }
 .current-quote strong i {
-  color: var(--sand);
-  font-size: 0.55em;
+  color: var(--sand-text);
+  font-size: max(var(--text-xs), 0.55em);
   font-style: normal;
   vertical-align: 25%;
 }
@@ -9498,7 +9500,7 @@ button:disabled {
   margin: 20px 0;
 }
 .regions-list > span {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.7);
   display: block;
   font-size: var(--text-xs);
   font-weight: 800;
@@ -9533,7 +9535,7 @@ button:disabled {
   gap: 3px;
 }
 .regions-list small {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.7);
   font-size: var(--text-xs);
 }
 .quote-panel > .button {
@@ -9642,7 +9644,7 @@ button:disabled {
   color: white;
 }
 .settings-row > span.property-mini-logo {
-  background: var(--sand);
+  background: var(--sand-text);
   color: white;
 }
 .settings-row > span svg {
@@ -9739,7 +9741,7 @@ button:disabled {
   gap: 4px;
 }
 .future-list small {
-  color: rgba(255, 255, 255, 0.48);
+  color: rgba(255, 255, 255, 0.7);
   font-size: var(--text-xs);
   line-height: 1.45;
 }

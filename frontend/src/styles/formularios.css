@@ -25,3 +25,31 @@
     margin: calc(-1 * var(--space-2)) 0 var(--space-4);
   }
 }
+
+/* ---- Auditoria final: contraste e alvos de toque ---- */
+/* Link de ajuda sobre o painel azul-marinho do simulador (verde-escuro dava 2,8:1). */
+.simulation-output .text-link {
+  color: var(--green-light);
+}
+/* Controle deslizante do preço: área de toque de 44 px, sem mudar o desenho da barra. */
+.quote-slider input[type='range'] {
+  min-height: 44px;
+}
+/* "Ver cotações" no Resumo: alvo de toque de 44 px. */
+.quote-now__link {
+  align-items: center;
+  display: inline-flex;
+  min-height: 44px;
+}
+/* Faixa "Em breve" das Configurações: verde-escuro e texto branco (antes 2,9:1). */
+.coming-soon__heading {
+  background: var(--green-dark);
+}
+.coming-soon__heading b {
+  color: white;
+}
+/* Simulador: o cenário fica na linha de baixo do selo, sem ser cortado no celular. */
+.simulation-output .eyebrow {
+  display: block;
+  white-space: normal;
+}

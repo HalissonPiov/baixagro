@@ -1156,7 +1156,7 @@ function ItemsStep({
             <strong>Confira os itens olhando a foto ao lado</strong>
             <small>A leitura automática da nota ainda não está disponível.</small>
           </span>
-          <b>EM BREVE</b>
+          <b>Em breve</b>
         </div>
       )}
       {items.map((item, index) => (

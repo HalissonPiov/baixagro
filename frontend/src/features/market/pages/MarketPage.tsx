@@ -707,7 +707,7 @@ export default function MarketPage() {
                 </div>
               </div>
               <section className="regions-list">
-                <span>PRAÇAS COM DADOS ILUSTRATIVOS</span>
+                <span>Praças com dados ilustrativos</span>
                 <ul>
                   {(selected.id === 'MG'
                     ? [

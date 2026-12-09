@@ -282,8 +282,8 @@
   white-space: nowrap;
 }
 .resumo-metric__value i {
-  color: var(--sand);
-  font-size: 0.55em;
+  color: var(--sand-text);
+  font-size: max(var(--text-xs), 0.55em);
   font-style: normal;
   vertical-align: 22%;
 }

@@ -863,7 +863,7 @@ export default function SettingsPage() {
           <aside className="coming-soon" id="secao-em-breve" tabIndex={-1}>
             <div className="coming-soon__heading">
               <div>
-                <b>EM BREVE</b>
+                <b>Em breve</b>
                 <h2>Novidades que vêm por aí</h2>
               </div>
             </div>

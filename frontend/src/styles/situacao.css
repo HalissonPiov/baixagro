@@ -146,3 +146,8 @@
   grid-column: 2;
   grid-row: 1 / span 2;
 }
+
+/* Sobre o azul-marinho do topo do lote, a areia original já tem contraste (6:1). */
+.lot-hero .lot-numbers strong i {
+  color: var(--sand);
+}
