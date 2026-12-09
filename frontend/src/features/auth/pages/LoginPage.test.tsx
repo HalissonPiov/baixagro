@@ -67,14 +67,14 @@ describe("tela de acesso · entrar", () => {
     });
   });
 
-  it("com uma só propriedade, o login vai direto ao Resumo dela (RF01)", async () => {
+  it("com uma só propriedade, o login também passa por Minhas propriedades (RF01)", async () => {
     vi.mocked(listarPropriedades).mockResolvedValueOnce([demoParaPropriedade(properties.baixada)]);
     const { user, pathname } = abrir();
 
     await preencherLogin(user);
 
-    expect(await screen.findByRole("heading", { level: 1, name: /(bom dia|boa tarde|boa noite), joão/i })).toBeInTheDocument();
-    expect(pathname()).toBe("/fazenda/baixada/resumo");
+    expect(await screen.findByRole("heading", { name: /minhas propriedades/i })).toBeInTheDocument();
+    expect(pathname()).toBe("/propriedades");
   });
 
   it("e-mail ou senha errados mostram o aviso e mantêm a tela", async () => {
@@ -110,7 +110,7 @@ describe("tela de acesso · entrar", () => {
     expect(alerta).not.toHaveTextContent("Not Found");
   });
 
-  it("rota privada sem sessão leva ao login e, depois de entrar, volta para ela", async () => {
+  it("rota privada sem sessão leva ao login e, depois de entrar, a Minhas propriedades", async () => {
     const { user, pathname } = abrir("/fazenda/baixada/rebanho");
 
     expect(await screen.findByRole("heading", { name: /entre na sua fazenda/i })).toBeInTheDocument();
@@ -118,8 +118,8 @@ describe("tela de acesso · entrar", () => {
 
     await preencherLogin(user);
 
-    expect(await screen.findByRole("heading", { level: 1, name: /^rebanho$/i })).toBeInTheDocument();
-    expect(pathname()).toBe("/fazenda/baixada/rebanho");
+    expect(await screen.findByRole("heading", { name: /minhas propriedades/i })).toBeInTheDocument();
+    expect(pathname()).toBe("/propriedades");
   });
 
   it("quem já tem sessão e abre /entrar vai para as propriedades", async () => {

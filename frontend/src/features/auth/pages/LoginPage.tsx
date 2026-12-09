@@ -8,7 +8,7 @@
  *   o link do e-mail abre ?tela=new-password&token=<token>
  */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Eye, EyeOff, KeyRound, Link2Off, LoaderCircle, MailCheck, ShieldCheck } from 'lucide-react'
 import gsap from 'gsap'
 import { Brand, Button, Field, Toast } from '@/shared/ui/UI'
@@ -21,7 +21,6 @@ import { ApiError } from '@/shared/api/client'
 import { recursos } from '@/shared/config/recursos'
 import { criarConta, entrar, pedirRedefinicao, redefinirSenha } from '@/features/auth/api'
 import { useSessao } from '@/features/auth/session'
-import { listarPropriedades } from '@/features/properties/api'
 
 type LoginView =
   | 'form'
@@ -69,7 +68,6 @@ export default function LoginPage() {
   const brandRef = useRef<HTMLDivElement>(null)
   const formRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
-  const location = useLocation()
   const sessao = useSessao()
   const submittedRef = useRef(false)
 
@@ -150,21 +148,9 @@ export default function LoginPage() {
     setErrors((current) => ({ ...current, [field]: undefined }))
   }
 
-  /** Depois de entrar: volta para onde ia, ou abre a única propriedade (RF01). */
-  async function goAfterLogin() {
-    const from = (location.state as { de?: string } | null)?.de
-    if (from) {
-      navigate(from, { replace: true })
-      return
-    }
-    try {
-      const list = await listarPropriedades()
-      navigate(list.length === 1 ? `/fazenda/${list[0].id}/resumo` : '/propriedades', {
-        replace: true,
-      })
-    } catch {
-      navigate('/propriedades', { replace: true })
-    }
+  /** Depois de entrar, todos passam primeiro por Minhas propriedades (RF01). */
+  function goAfterLogin() {
+    navigate('/propriedades', { replace: true })
   }
 
   function connectionAlert(error: unknown): LoginAlert {
@@ -205,7 +191,7 @@ export default function LoginPage() {
       submittedRef.current = true
       try {
         sessao.iniciar(await entrar({ email, senha }))
-        await goAfterLogin()
+        goAfterLogin()
       } catch (error) {
         submittedRef.current = false
         setLoginError(
