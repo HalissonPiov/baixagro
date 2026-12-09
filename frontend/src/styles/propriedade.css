@@ -1,0 +1,232 @@
+/* ---- Editar dados e capa da propriedade (pedido de 05/12/2026) ---------------- */
+.cover-editor {
+  display: grid;
+  gap: 10px;
+}
+.cover-editor .property-cover {
+  border-radius: 14px;
+  height: 150px;
+}
+.cover-editor .property-cover::after {
+  display: none;
+}
+.cover-editor .cover-placeholder {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+}
+.cover-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cover-editor__actions label.button {
+  cursor: pointer;
+}
+.cover-editor__actions label.button:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.cover-editor__actions label.is-disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+.cover-editor > p.field-help,
+.cover-editor > p.field__error {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 2px 0 0;
+}
+
+/* ---- Opções de escolha (radio): círculo só preenchido quando selecionado ------ */
+.role-choices button > i {
+  background: transparent;
+  border: 2px solid var(--line);
+  box-sizing: border-box;
+  color: white;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.role-choices button:hover > i {
+  border-color: var(--green);
+}
+.role-choices button.active > i {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+.role-choices button { cursor: pointer; }
+
+/* ---- Detalhe do animal/lote: cartão principal ---------------------------------
+   Identificação e status à esquerda; edição e saldo de animais no canto direito; o botão
+   de mudar o status fica dentro do cartão, em destaque. ---- */
+.lot-hero {
+  gap: 26px 32px;
+  padding: 36px 40px;
+}
+.lot-hero__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.lot-hero .kind-badge {
+  font-size: 15px;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 14px;
+}
+.lot-hero .kind-badge svg {
+  width: 17px;
+}
+.lot-hero__identity h1 {
+  line-height: 1;
+  margin: 18px 0 14px;
+}
+.lot-hero__identity > p {
+  font-size: 17px;
+  gap: 8px 26px;
+}
+.lot-hero__identity > p svg {
+  width: 18px;
+}
+.lot-hero__status {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+  margin-top: 26px;
+}
+.lot-hero .status-badge {
+  font-size: 15px;
+  min-height: 42px;
+  padding: 0 18px;
+}
+.lot-hero .status-badge svg {
+  width: 17px;
+}
+.lot-hero .status-action {
+  align-items: flex-start;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.lot-hero .status-action .button {
+  font-size: 17px;
+  min-height: 52px;
+  padding: 0 26px;
+}
+.lot-hero .status-action small,
+.lot-hero .status-explainer {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 13px;
+  margin: 0;
+}
+.lot-hero__actions {
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: space-between;
+}
+.lot-hero__actions .balance-tag {
+  border-radius: 12px 28px 12px 28px;
+  gap: 16px;
+  margin: 0 0 0 auto;
+  padding: 18px 30px;
+}
+.lot-hero__actions .balance-tag strong {
+  font-size: 64px;
+  line-height: 1;
+}
+.lot-hero__actions .balance-tag span {
+  font-size: 17px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.lot-hero .lot-numbers span {
+  font-size: 14px;
+}
+.lot-hero .lot-numbers small {
+  font-size: 13px;
+}
+.lot-hero .lot-numbers strong {
+  font-size: clamp(26px, 2.6vw, 42px);
+}
+@media (max-width: 760px) {
+  .lot-hero {
+    padding: 24px 20px;
+  }
+  .lot-hero__identity > p {
+    font-size: 15px;
+  }
+  .lot-hero__actions {
+    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .lot-hero__actions .balance-tag {
+    margin: 0;
+  }
+  .lot-hero__actions .balance-tag strong {
+    font-size: 48px;
+  }
+  .lot-hero__actions .balance-tag span {
+    font-size: 14px;
+  }
+}
+
+/* ---- Cadastro no rebanho: espaçamento entre os blocos da seção --------------- */
+.record-form .form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.record-form .form-section > .form-section__heading {
+  margin-bottom: 6px;
+}
+.record-form .form-section > .field-help {
+  margin-top: -12px;
+}
+
+/* ---- Seletor de propriedade: hover como no restante da interface ------------- */
+.property-switch {
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.property-switch:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.property-switch > svg {
+  transform: translateY(3px);
+}
+.property-switcher > button,
+.property-switcher .property-switcher__all {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.property-switcher > button:hover,
+.property-switcher .property-switcher__all:hover {
+  background: var(--green-soft);
+}
+.property-switcher .property-switcher__all {
+  border-radius: var(--radius-md);
+  padding: 12px 8px;
+  text-decoration: none;
+}
+
+/* ---- Painel de mercado: estado vazio de "Cotações registradas" --------------- */
+.manual-history > div.state-view:not(.finance-panel__heading) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  justify-content: center;
+  min-height: 260px;
+  padding: 28px 20px;
+  text-align: center;
+}
+.manual-history > div.state-view h2 {
+  font-size: 24px;
+}
+.manual-history > div.state-view p {
+  font-size: 12px;
+  margin: 0 0 18px;
+}
