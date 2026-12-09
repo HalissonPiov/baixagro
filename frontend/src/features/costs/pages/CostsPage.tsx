@@ -1054,6 +1054,10 @@ function EntriesTab({ entries }: { entries: Entry[] }) {
                   {entry.supplier} · por {entry.author}
                   {isLocked(entry) ? ' · somente leitura' : ''}
                 </small>
+                {/* Só no celular: data, destino e categoria numa linha, no lugar das colunas. */}
+                <small className="entry-meta" aria-hidden="true">
+                  {shortDate(entry.date)} · {entry.destination} · {entry.category}
+                </small>
               </span>
               <span className="category-chip">{entry.category}</span>
               <span className="entry-destination">{entry.destination}</span>

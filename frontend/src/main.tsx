@@ -9,6 +9,8 @@ import './styles/rebanho.css'
 import './styles/custos.css'
 import './styles/vendas.css'
 import './styles/propriedade.css'
+import './styles/situacao.css'
+import './styles/listas.css'
 import './styles/resumo.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

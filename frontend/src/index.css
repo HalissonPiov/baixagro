@@ -2332,11 +2332,6 @@ button:disabled {
   line-height: 1.6;
   margin: 0;
 }
-.quote-comparison > div:not([class]) > span {
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-}
 .quote-help-button {
   color: var(--muted);
   margin: -14px -10px -14px 0;
@@ -2344,12 +2339,6 @@ button:disabled {
 .quote-help-button svg {
   height: 18px;
   width: 18px;
-}
-.quote-comparison .quote-loss .quote-help-button,
-.quote-comparison .quote-gain .quote-help-button,
-.quote-comparison .quote-even .quote-help-button {
-  color: inherit;
-  margin: -12px -8px -12px auto;
 }
 .fine-print {
   font-size: 11px;
@@ -2642,13 +2631,6 @@ button:disabled {
     margin-left: 0;
     min-height: 44px;
     padding: 0;
-  }
-  .quote-comparison {
-    grid-template-columns: 1fr;
-  }
-  .quote-comparison .quote-loss,
-  .quote-comparison .quote-gain {
-    grid-column: auto;
   }
   .sold-lock {
     align-items: start;
@@ -3040,65 +3022,6 @@ button:disabled {
   min-height: 48px;
   margin-left: auto;
   text-decoration: underline;
-}
-.quote-comparison {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 16px;
-}
-.quote-comparison > div {
-  background: var(--cream);
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 14px;
-}
-.quote-comparison > div > span {
-  color: var(--muted);
-  font-size: 11px;
-}
-.quote-comparison .quote-loss,
-.quote-comparison .quote-gain,
-.quote-comparison .quote-even {
-  align-items: center;
-  flex-direction: row;
-  grid-column: 1 / -1;
-}
-.quote-loss {
-  background: var(--danger-soft) !important;
-  color: var(--danger);
-}
-.quote-gain {
-  background: var(--green-soft) !important;
-  color: var(--green-dark);
-}
-.quote-even {
-  background: var(--amber-pale) !important;
-  color: var(--amber-dark);
-}
-.quote-even span {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.quote-loss span,
-.quote-gain span {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.quote-loss small,
-.quote-gain small {
-  color: inherit;
-  font-size: 12px;
-  line-height: 1.45;
-}
-.quote-loss svg,
-.quote-gain svg {
-  flex: 0 0 auto;
-  width: 23px;
 }
 .margin-label {
   align-items: center;
@@ -4086,27 +4009,6 @@ button:disabled {
 }
 .herd-empty {
   min-height: 480px;
-}
-.market-comparison-chip {
-  align-items: center;
-  border-radius: var(--radius-sm);
-  display: flex;
-  font-size: 9px;
-  font-weight: 800;
-  gap: 5px;
-  margin-top: 14px;
-  padding: 9px 10px;
-}
-.market-comparison-chip svg {
-  width: 14px;
-}
-.market-comparison-chip.gain {
-  background: var(--green-soft);
-  color: var(--green-dark);
-}
-.market-comparison-chip.loss {
-  background: var(--danger-soft);
-  color: var(--danger);
 }
 .locked-form-note,
 .creation-note,
@@ -5120,17 +5022,6 @@ button:disabled {
   padding: 30px;
   position: relative;
 }
-.lot-hero::after {
-  border: 3px solid rgba(255, 255, 255, 0.07);
-  border-radius: 80% 20% 70% 30%;
-  content: '';
-  height: 210px;
-  position: absolute;
-  right: -30px;
-  top: -100px;
-  transform: rotate(-12deg);
-  width: 380px;
-}
 .lot-hero__identity,
 .lot-hero__actions,
 .lot-numbers {
@@ -5655,22 +5546,12 @@ button:disabled {
   color: var(--muted);
   width: 17px;
 }
+/* Ações do lote no fluxo da página, acima das abas: fixas no rodapé, cobriam o conteúdo. */
 .lot-fixed-actions {
-  background: rgba(246, 241, 231, 0.94);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  bottom: 20px;
-  box-shadow: var(--shadow);
   display: flex;
-  gap: 10px;
-  left: calc(50% + 125px);
-  padding: 9px;
-  position: fixed;
-  transform: translateX(-50%);
-  z-index: 25;
-}
-.app-shell--collapsed .lot-fixed-actions {
-  left: calc(50% + 42px);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-5);
 }
 
 @media (max-width: 1180px) {
@@ -5937,17 +5818,6 @@ button:disabled {
   }
   /* No celular, as ações do lote ficam no fluxo, abaixo da comparação com a cotação:
      fixas, elas somavam ao menu inferior e cobriam quase um quarto da tela. */
-  .lot-fixed-actions,
-  .app-shell--collapsed .lot-fixed-actions {
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    left: auto;
-    margin: 0 0 var(--space-4);
-    padding: 0;
-    position: static;
-    transform: none;
-  }
   .lot-fixed-actions .button {
     flex: 1;
     font-size: var(--text-sm);

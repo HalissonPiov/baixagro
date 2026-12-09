@@ -138,18 +138,24 @@ describe("Rebanho: cotação no cartão (pacote 8: RF27, RN28)", () => {
     });
     await abrir();
 
-    expect(cartao("Boi 047").getByText("R$ 12,40 / @ abaixo do equilíbrio")).toBeInTheDocument();
-    expect(cartao("Lote Safra 24").getByText("R$ 85,30 / @ acima do equilíbrio")).toBeInTheDocument();
+    const boi = cartao("Boi 047");
+    expect(boi.getByText("Vender hoje dá prejuízo")).toBeInTheDocument();
+    expect(boi.getByText(/a cotação está R\$\s12,40 abaixo/)).toBeInTheDocument();
+    const safra = cartao("Lote Safra 24");
+    expect(safra.getByText("Vender hoje cobre o custo")).toBeInTheDocument();
+    expect(safra.getByText(/Sobram R\$\s85,30 por arroba/)).toBeInTheDocument();
   });
 
-  it("sem cotação, o cartão não mostra comparação", async () => {
+  it("sem cotação, o cartão pede a cotação em vez de comparar", async () => {
     vi.mocked(listarRegistros).mockImplementationOnce(async (propriedadeId: string) => {
       const lista = await vi.mocked(listarRegistros).getMockImplementation()!(propriedadeId);
       return lista.map((registro) => ({ ...registro, diferenca_cotacao: null, abaixo_do_equilibrio: false }));
     });
     await abrir();
 
-    expect(cartao("Boi 047").queryByText(/equilíbrio/i)).not.toBeInTheDocument();
+    const boi = cartao("Boi 047");
+    expect(boi.queryByText(/^Vender hoje/)).not.toBeInTheDocument();
+    expect(boi.getByText("Registre a cotação para comparar com o preço de hoje.")).toBeInTheDocument();
   });
 });
 

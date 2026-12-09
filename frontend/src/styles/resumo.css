@@ -400,55 +400,6 @@
 }
 
 /* A situação de venda: o destaque da tela. Cor, ícone e frase juntos. */
-.lot-verdict {
-  align-items: start;
-  background: var(--neutral-soft);
-  border-radius: var(--radius-md);
-  display: flex;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-}
-.lot-verdict > svg {
-  flex: 0 0 auto;
-  height: 22px;
-  margin-top: 1px;
-  width: 22px;
-}
-.lot-verdict > span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.lot-verdict strong {
-  font-size: var(--text-md);
-  font-weight: 700;
-}
-.lot-verdict small {
-  font-size: var(--text-sm);
-  line-height: 1.4;
-}
-.lot-verdict--gain {
-  background: var(--gain-soft);
-  color: var(--gain);
-}
-.lot-verdict--gain small {
-  color: var(--navy);
-}
-.lot-verdict--loss {
-  background: var(--loss-soft);
-  color: var(--loss);
-}
-.lot-verdict--loss small {
-  color: var(--navy);
-}
-.lot-verdict--even {
-  background: var(--amber-soft);
-  color: var(--amber-dark);
-}
-.lot-verdict--unknown {
-  color: var(--muted);
-}
-
 /* ---- Gastos previstos e custo por categoria ----------------------------- */
 .resumo-secondary {
   display: grid;

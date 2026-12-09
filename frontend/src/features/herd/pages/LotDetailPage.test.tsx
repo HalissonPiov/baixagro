@@ -187,14 +187,13 @@ describe("Detalhe do lote: vendas e margens (pacote 7)", () => {
 });
 
 describe("Detalhe do lote: cotação de referência (pacote 8: RF27, RN27, RN28)", () => {
-  it("o topo compara a cotação com o custo por arroba e o equilíbrio do saldo", async () => {
+  it("o topo diz em frase se vender hoje cobre o custo, com a cotação e o equilíbrio do saldo", async () => {
     await abrir("lote-safra-24", "Lote Safra 24");
 
-    const comparativo = await screen.findByRole("region", {
-      name: /comparativo com a cotação de referência/i,
-    });
-    expect(comparativo).toHaveTextContent("R$ 318,00 / @");
-    expect(comparativo).toHaveTextContent("Ponto de equilíbrio do saldo");
+    const situacao = await screen.findByRole("region", { name: "Situação de venda hoje" });
+    expect(situacao).toHaveTextContent(/Vender hoje (cobre o custo|dá prejuízo|empata)/);
+    expect(situacao).toHaveTextContent("Cotação de referênciaR$ 318,00 por arroba");
+    expect(situacao).toHaveTextContent("Ponto de equilíbrio do saldo");
   });
 
   it("a Visão geral mostra a cotação de referência com a data e o aviso de desatualizada", async () => {
@@ -676,7 +675,6 @@ describe("Detalhe do lote: correções com justificativa (A13: RN05)", () => {
 describe("Detalhe do lote: ajuda do comparativo com a cotação", () => {
   it.each([
     ["Cotação de referência", "É o preço da arroba no mercado hoje."],
-    ["Custo por arroba", "É quanto o lote custou, em média, para cada arroba"],
     ["Ponto de equilíbrio do saldo", "É o menor preço de arroba que você pode aceitar"],
     ["status da cotação", "Compara a cotação de referência com o seu ponto de equilíbrio."],
   ])("o botão de %s abre o Como calculamos com texto e exemplo", async (rotulo, texto) => {

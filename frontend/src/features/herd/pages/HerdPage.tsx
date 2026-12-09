@@ -21,7 +21,6 @@ import {
   Beef,
   ChevronDown,
   CircleDollarSign,
-  CircleDot,
   LayoutGrid,
   List,
   Plus,
@@ -29,19 +28,18 @@ import {
   ReceiptText,
   Search,
   Tags,
-  TrendingDown,
-  TrendingUp,
   X,
 } from 'lucide-react'
 import GrassIcon from '@/features/herd/components/GrassIcon'
 import { motion } from 'motion/react'
-import { daysBetween, decimal, money, type LivestockRecord, type RecordStatus } from '@/shared/demo/data'
+import { daysBetween, money, type LivestockRecord, type RecordStatus } from '@/shared/demo/data'
 import { recursoLigado } from '@/shared/config/recursos'
 import { alterarAtivo } from '@/features/herd/api'
 import { useRegistros } from '@/features/herd/hooks'
 import { hojeIso, isoParaBr, paraLivestockRecord } from '@/features/herd/model'
 import { propertyNotFoundCopy, useActiveProperty } from '@/shared/routing/navigation'
 import { StatusBadge } from '@/shared/ui/BusinessRules'
+import { SaleVerdict } from '@/shared/ui/SaleVerdict'
 import AppShell from '@/shared/layout/AppShell'
 import PastureSheet from '@/features/herd/components/PastureSheet'
 import { Button, StateView, Toast } from '@/shared/ui/UI'
@@ -377,9 +375,7 @@ function HerdCard({
   onSell: () => void
   onReactivate: () => void
 }) {
-  // RF27 e RN28: cotação de referência menos o equilíbrio do saldo, calculada na API.
-  const difference = item.quoteDifference
-  const tone = difference === null ? null : difference < 0 ? 'loss' : difference > 0 ? 'gain' : 'even'
+  // RF27 e RN28: a diferença entre cotação e equilíbrio vem calculada da API.
   const pastureList = recordPastures(item)
   return (
     <motion.article
@@ -427,21 +423,14 @@ function HerdCard({
             </dd>
           </div>
         </dl>
-        {tone && difference !== null && (
-          <span className={`market-comparison-chip ${tone === 'loss' ? 'loss' : 'gain'}`}>
-            {tone === 'loss' ? (
-              <TrendingDown aria-hidden="true" />
-            ) : tone === 'gain' ? (
-              <TrendingUp aria-hidden="true" />
-            ) : (
-              <CircleDot aria-hidden="true" />
-            )}
-            {tone === 'even'
-              ? 'Cotação igual ao equilíbrio'
-              : `R$ ${decimal(Math.abs(difference))} / @ ${tone === 'loss' ? 'abaixo' : 'acima'} do equilíbrio`}
-          </span>
-        )}
       </button>
+      {item.balance > 0 && !item.inactive && (
+        <SaleVerdict
+          breakEven={item.breakEven}
+          difference={item.quoteDifference}
+          noun={item.kind === 'Individual' ? 'animal' : 'lote'}
+        />
+      )}
       <div className="herd-actions">
         <button type="button" onClick={onCosts}>
           <CircleDollarSign aria-hidden="true" />

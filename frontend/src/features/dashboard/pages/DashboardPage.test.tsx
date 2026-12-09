@@ -141,7 +141,7 @@ describe("Resumo: cotação de referência (pacote 8)", () => {
       .getAllByRole("link")
       .filter((link) => link.textContent?.includes("Vender hoje dá prejuízo"));
     expect(comPrejuizo.length).toBeGreaterThan(0);
-    expect(comPrejuizo[0]).toHaveTextContent(/O lote precisa de R\$ [\d.,]+ por arroba; a cotação está R\$ [\d.,]+ abaixo\./);
+    expect(comPrejuizo[0]).toHaveTextContent(/O (lote|animal) precisa de R\$ [\d.,]+ por arroba; a cotação está R\$ [\d.,]+ abaixo\./);
     // O nome do lote com prejuízo aparece no aviso.
     expect(aviso).toHaveTextContent(comPrejuizo[0].textContent!.split(/\d+ cabeça/)[0]);
   });

@@ -15,7 +15,6 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import {
   AlertTriangle,
   ArrowDownRight,
-  ArrowUpRight,
   Beef,
   CalendarClock,
   Camera,
@@ -23,7 +22,6 @@ import {
   CircleCheck,
   CircleHelp,
   ClipboardCheck,
-  Minus,
   Package,
   Scale,
   Syringe,
@@ -45,6 +43,7 @@ import type { ResumoApi, StatusRegistro, VencimentoApi } from '@/shared/api/cont
 import { recursoLigado } from '@/shared/config/recursos'
 import { propertyNotFoundCopy, useActiveProperty } from '@/shared/routing/navigation'
 import { CalculationContent, type QuoteInfo } from '@/shared/ui/BusinessRules'
+import { reais, SaleVerdict } from '@/shared/ui/SaleVerdict'
 import { useSessao } from '@/features/auth/session'
 import { obterResumo } from '@/features/dashboard/api'
 import { nomeDoMes, primeiroNome, saudacao } from '@/features/dashboard/model'
@@ -80,10 +79,6 @@ const statusDaApi: Record<RecordStatus, StatusRegistro> = {
 }
 
 /** Valor em reais que não quebra entre o "R$" e o número. */
-function reais(value: number) {
-  return money(value).replace(' ', '\u00a0')
-}
-
 function plural(count: number, one: string, many: string) {
   return `${count} ${count === 1 ? one : many}`
 }
@@ -716,33 +711,6 @@ function BillItem({ conta, saving, onPay }: { conta: VencimentoApi; saving: bool
  * A situação usa cor, ícone e palavras juntos: a cor nunca é a única pista.
  */
 function LotRow({ record, quote, to }: { record: LivestockRecord; quote: QuoteInfo | null; to: string }) {
-  const diff = quote ? record.quoteDifference : null
-  let tone: 'gain' | 'loss' | 'even' | 'unknown' = 'unknown'
-  let headline: string
-  let detail: string
-  let Icon = CircleHelp
-  if (record.breakEven === null) {
-    headline = 'Sem peso para comparar'
-    detail = 'Informe o peso para ver se a venda cobre o custo.'
-  } else if (diff === null || !quote) {
-    headline = `Equilíbrio de ${reais(record.breakEven)} por arroba`
-    detail = 'Registre a cotação para comparar com o preço de hoje.'
-  } else if (diff < 0) {
-    tone = 'loss'
-    Icon = ArrowDownRight
-    headline = 'Vender hoje dá prejuízo'
-    detail = `O lote precisa de ${reais(record.breakEven)} por arroba; a cotação está ${reais(Math.abs(diff))} abaixo.`
-  } else if (diff === 0) {
-    tone = 'even'
-    Icon = Minus
-    headline = 'Vender hoje empata'
-    detail = `A cotação é igual ao equilíbrio de ${reais(record.breakEven)} por arroba.`
-  } else {
-    tone = 'gain'
-    Icon = ArrowUpRight
-    headline = 'Vender hoje cobre o custo'
-    detail = `Sobram ${reais(diff)} por arroba acima do equilíbrio de ${reais(record.breakEven)}.`
-  }
   return (
     <Link className="lot-row" to={to}>
       <span className="lot-row__name">
@@ -755,13 +723,11 @@ function LotRow({ record, quote, to }: { record: LivestockRecord; quote: QuoteIn
         <small>Custo acumulado</small>
         <b>{reais(record.accumulatedCost)}</b>
       </span>
-      <span className={`lot-verdict lot-verdict--${tone}`}>
-        <Icon aria-hidden="true" />
-        <span>
-          <strong>{headline}</strong>
-          <small>{detail}</small>
-        </span>
-      </span>
+      <SaleVerdict
+        breakEven={record.breakEven}
+        difference={quote ? record.quoteDifference : null}
+        noun={record.kind === 'Individual' ? 'animal' : 'lote'}
+      />
       <ChevronRight className="lot-row__chevron" aria-hidden="true" />
     </Link>
   )

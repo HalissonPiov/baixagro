@@ -16,6 +16,7 @@ import type { LivestockRecord, RecordStatus } from '@/shared/demo/data'
 import { isQuoteStale, money, QUOTE_STALE_DAYS, referenceQuote, round2 } from '@/shared/demo/data'
 import { useActiveProperty } from '@/shared/routing/navigation'
 import { Button, Field, Modal, Toast } from '@/shared/ui/UI'
+import { reais, SaleVerdict } from '@/shared/ui/SaleVerdict'
 
 const statusConfig = {
   'Em produção': { icon: Sprout, tone: 'production' },
@@ -405,75 +406,56 @@ function QuoteHelpButton({ label, onOpen }: { label: string; onOpen: () => void 
 }
 
 export function QuoteComparison({
-  costPerArroba,
   breakEven,
   record,
   quoteValue = referenceQuote.value,
   breakEvenLabel = 'Ponto de equilíbrio',
+  noun,
 }: {
+  /** Mantido por compatibilidade: o custo por arroba já aparece nos números do lote. */
   costPerArroba?: number | null
   breakEven?: number | null
-  /** Usa costPerArroba e breakEven do registro. Registro sem saldo não mostra o comparativo. */
+  /** Usa breakEven do registro. Registro sem saldo não mostra o comparativo. */
   record?: Pick<LivestockRecord, 'costPerArroba' | 'breakEven'>
   quoteValue?: number
   breakEvenLabel?: string
+  noun?: string
 }) {
   const [helpTopic, setHelpTopic] = useState<QuoteHelpTopic | null>(null)
-  const cost = record ? record.costPerArroba : costPerArroba
   const even = record ? record.breakEven : breakEven
-  if (cost == null || even == null) return null
+  if (record && record.costPerArroba == null) return null
+  if (even == null) return null
   const difference = round2(quoteValue - even)
-  const tone = difference < 0 ? 'loss' : difference > 0 ? 'gain' : 'even'
-  const Icon = tone === 'loss' ? AlertTriangle : tone === 'gain' ? TrendingUp : CircleDot
   return (
     <>
-      <section className="quote-comparison" aria-label="Comparativo com a cotação de referência">
-        <div>
-          <span>
-            Cotação de referência
-            <QuoteHelpButton label="Cotação de referência" onOpen={() => setHelpTopic('quote')} />
-          </span>
-          <strong>{money(quoteValue)} / @</strong>
-        </div>
-        <div>
-          <span>
-            Custo por arroba
-            <QuoteHelpButton label="Custo por arroba" onOpen={() => setHelpTopic('cost')} />
-          </span>
-          <strong>{money(cost)} / @</strong>
-        </div>
-        <div>
-          <span>
-            {breakEvenLabel}
-            <QuoteHelpButton label={breakEvenLabel} onOpen={() => setHelpTopic('breakEven')} />
-          </span>
-          <strong>{money(even)} / @</strong>
-        </div>
-        <div className={`quote-${tone}`}>
-          <Icon aria-hidden="true" />
-          <span>
-            <strong>
-              {tone === 'loss'
-                ? `${money(Math.abs(difference))} / @ abaixo`
-                : tone === 'gain'
-                  ? `${money(difference)} / @ acima`
-                  : 'Empatada'}
-            </strong>
-            <small>
-              {tone === 'loss'
-                ? `A cotação está ${money(Math.abs(difference))} / @ abaixo do seu ponto de equilíbrio. Vender agora dá prejuízo.`
-                : tone === 'gain'
-                  ? `A cotação está ${money(difference)} / @ acima do seu ponto de equilíbrio.`
-                  : 'A cotação está igual ao seu ponto de equilíbrio. Vender agora não dá lucro.'}
-            </small>
-          </span>
-          <QuoteHelpButton label="status da cotação" onOpen={() => setHelpTopic('status')} />
-        </div>
+      <section className="sale-situation" aria-label="Situação de venda hoje">
+        <SaleVerdict
+          breakEven={even}
+          difference={difference}
+          noun={noun}
+          size="lg"
+          action={<QuoteHelpButton label="status da cotação" onOpen={() => setHelpTopic('status')} />}
+        />
+        <dl className="sale-situation__numbers">
+          <div>
+            <dt>
+              Cotação de referência
+              <QuoteHelpButton label="Cotação de referência" onOpen={() => setHelpTopic('quote')} />
+            </dt>
+            <dd>{reais(quoteValue)} por arroba</dd>
+          </div>
+          <div>
+            <dt>
+              {breakEvenLabel}
+              <QuoteHelpButton label={breakEvenLabel} onOpen={() => setHelpTopic('breakEven')} />
+            </dt>
+            <dd>{reais(even)} por arroba</dd>
+          </div>
+        </dl>
       </section>
-    {/* Fora da seção: as regras de `.quote-comparison > div` pintariam o fundo do modal. */}
-    <Modal open={helpTopic !== null} onClose={() => setHelpTopic(null)} title="Como calculamos">
-      {helpTopic ? <QuoteHelpContent topic={helpTopic} /> : null}
-    </Modal>
+      <Modal open={helpTopic !== null} onClose={() => setHelpTopic(null)} title="Como calculamos">
+        {helpTopic ? <QuoteHelpContent topic={helpTopic} /> : null}
+      </Modal>
     </>
   )
 }

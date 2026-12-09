@@ -636,6 +636,11 @@ function RegisteredSales({
                     </span>
                   )}
                 </small>
+                {/* Só no celular: o resumo da venda numa linha, no lugar das colunas. */}
+                <small className="sale-list-row__summary" aria-hidden="true">
+                  {sale.heads} {sale.heads === 1 ? 'cabeça' : 'cabeças'} · {decimal(sale.arrobas)} @ ·{' '}
+                  {money(sale.price)} por arroba
+                </small>
               </p>
               <b data-label="Cabeças">{sale.heads}</b>
               <b data-label="Arrobas">{decimal(sale.arrobas)} @</b>

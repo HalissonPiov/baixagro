@@ -1,0 +1,148 @@
+/*
+ * Situação de venda (RN28) em frase: Resumo, cartões do Rebanho e detalhe do lote.
+ * Cor, ícone e texto juntos; a cor nunca fala sozinha.
+ */
+.lot-verdict {
+  align-items: start;
+  background: var(--neutral-soft);
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.lot-verdict > svg {
+  flex: 0 0 auto;
+  height: 22px;
+  margin-top: 1px;
+  width: 22px;
+}
+.lot-verdict > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lot-verdict strong {
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+.lot-verdict small {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+.lot-verdict--gain {
+  background: var(--gain-soft);
+  color: var(--gain);
+}
+.lot-verdict--gain small {
+  color: var(--navy);
+}
+.lot-verdict--loss {
+  background: var(--loss-soft);
+  color: var(--loss);
+}
+.lot-verdict--loss small {
+  color: var(--navy);
+}
+.lot-verdict--even {
+  background: var(--amber-soft);
+  color: var(--amber-dark);
+}
+.lot-verdict--unknown {
+  color: var(--muted);
+}
+
+/* Ajuda ao lado da frase, alinhada à direita. */
+.lot-verdict > .icon-button {
+  color: inherit;
+  flex: 0 0 auto;
+  margin: -12px -8px -12px auto;
+}
+
+/* Detalhe do lote: a frase é a informação principal da faixa. */
+.lot-verdict--lg {
+  padding: var(--space-4) var(--space-5);
+}
+.lot-verdict--lg > svg {
+  height: 28px;
+  width: 28px;
+}
+.lot-verdict--lg strong {
+  font-size: var(--text-lg);
+}
+.lot-verdict--lg small {
+  font-size: var(--text-md);
+}
+
+.sale-situation {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-5);
+}
+.sale-situation__numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+}
+.sale-situation__numbers div {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+}
+.sale-situation__numbers dt {
+  align-items: center;
+  color: var(--muted);
+  display: inline-flex;
+  font-size: var(--text-sm);
+}
+.sale-situation__numbers dd {
+  color: var(--navy);
+  font-size: var(--text-md);
+  font-weight: 700;
+  margin: 0;
+}
+.sale-situation__numbers .icon-button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Cartão do Rebanho: frase compacta no pé do cartão. */
+.herd-card > .lot-verdict {
+  margin: 0 18px var(--space-4);
+  padding: var(--space-2) var(--space-3);
+}
+.herd-card .lot-verdict > svg {
+  height: 18px;
+  width: 18px;
+}
+.herd-card .lot-verdict strong {
+  font-size: var(--text-sm);
+}
+.herd-card .lot-verdict small {
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 760px) {
+  .lot-verdict--lg {
+    padding: var(--space-3) var(--space-4);
+  }
+  .lot-verdict--lg strong {
+    font-size: var(--text-md);
+  }
+  .lot-verdict--lg small {
+    font-size: var(--text-sm);
+  }
+}
+
+/* Modo lista do Rebanho: a frase fica embaixo dos dados, e as ações ocupam a altura toda. */
+.herd-items--list .herd-card > .lot-verdict {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: calc(-1 * var(--space-2));
+}
+.herd-items--list .herd-card > .herd-actions {
+  align-self: stretch;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}

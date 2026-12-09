@@ -52,6 +52,7 @@ import {
   StatusAction,
   StatusBadge,
 } from '@/shared/ui/BusinessRules'
+import { SaleVerdict } from '@/shared/ui/SaleVerdict'
 import LotAnimals from '@/features/herd/components/LotAnimals'
 import LotMovements from '@/features/herd/components/LotMovements'
 import { useHistorico, type HistoryEvent } from '@/features/herd/components/LotHistory'
@@ -362,12 +363,18 @@ function LotDetail({
             />
           </div>
         </header>
+        {record.balance > 0 && referencia !== undefined && !quote && (
+          <section className="sale-situation" aria-label="Situação de venda hoje">
+            <SaleVerdict breakEven={record.breakEven} difference={null} noun={noun} size="lg" />
+          </section>
+        )}
         {quote &&
           (record.balance > 0 ? (
             <QuoteComparison
               record={record}
               quoteValue={quote.value}
               breakEvenLabel="Ponto de equilíbrio do saldo"
+              noun={noun}
             />
           ) : (
             <p className="rb-muted-line">
