@@ -87,7 +87,7 @@ def montar_email(nome: str, token: str) -> tuple[str, str]:
     link = f"{config.public_url.rstrip('/')}/entrar?tela=new-password&token={token}"
     texto = (
         f"Olá, {nome.split()[0]}.\n\n"
-        "Recebemos um pedido para redefinir a senha da sua conta no Mo$chos Pecuária. "
+        "Recebemos um pedido para redefinir a senha da sua conta no Baixagro. "
         f"Abra o link abaixo para escolher uma nova senha. Ele vale por {config.reset_token_minutes} "
         "minutos e só pode ser usado uma vez:\n\n"
         f"{link}\n\n"

@@ -521,11 +521,21 @@ ul.member-list {
 }
 
 /* ---------- Auditoria de interface (12/2026): topo da barra lateral ---------- */
-/* O logo inteiro cabe na faixa (antes "PECUÁRIA" era cortado) e o botão de recolher
-   fica ao lado dele, sem encostar no seletor de propriedade. */
+/* Logo Baixagro à esquerda, com o botão de recolher à direita dele, sem encostar
+   no seletor de propriedade. Recolhida, a barra mostra só o símbolo, centralizado. */
 .sidebar__brand {
   height: 72px;
+  justify-content: flex-start;
   overflow: visible;
+}
+.sidebar__brand .brand {
+  height: 52px;
+}
+.app-shell--collapsed .sidebar__brand {
+  justify-content: center;
+}
+.app-shell--collapsed .sidebar__brand .brand--mark {
+  height: 36px;
 }
 .sidebar__collapse {
   right: 4px;

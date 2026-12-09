@@ -1,8 +1,8 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react'
-import type { MochosData } from '@/shared/demo/types'
+import type { BaixagroData } from '@/shared/demo/types'
 import { demoData, withDemoFallback } from '@/shared/demo/demo-backend'
 
-const BackendDataContext = createContext<MochosData>(demoData)
+const BackendDataContext = createContext<BaixagroData>(demoData)
 
 /** Fornece os dados de apoio das telas; listas vazias ou ausentes caem nos dados de demonstração. */
 export function BackendDataProvider({
@@ -10,7 +10,7 @@ export function BackendDataProvider({
   data,
 }: {
   children: ReactNode
-  data?: Partial<MochosData> | null
+  data?: Partial<BaixagroData> | null
 }) {
   const value = useMemo(() => withDemoFallback(data), [data])
   return <BackendDataContext.Provider value={value}>{children}</BackendDataContext.Provider>

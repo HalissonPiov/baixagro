@@ -1029,77 +1029,18 @@ button:disabled {
   text-transform: none;
 }
 
+/* Marca Baixagro: imagem SVG; a altura define o tamanho e a largura acompanha. */
 .brand {
-  align-items: center;
-  color: var(--green);
-  display: inline-flex;
-  flex-direction: column;
-  line-height: 0.82;
-  width: fit-content;
-}
-.brand--light {
-  color: var(--white);
-}
-.brand__ears {
-  height: 25px;
-  position: relative;
-  width: 92px;
-}
-.brand__ears span {
-  border: 5px solid currentColor;
-  height: 19px;
-  position: absolute;
-  top: 4px;
-  width: 38px;
-}
-.brand__ears span:first-child {
-  border-radius: 100% 10% 100% 10%;
-  left: 0;
-  transform: rotate(18deg);
-}
-.brand__ears span:last-child {
-  border-radius: 10% 100% 10% 100%;
-  right: 0;
-  transform: rotate(-18deg);
-}
-.brand__ears i {
-  border: 5px solid currentColor;
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0;
-  height: 24px;
-  left: 31px;
-  position: absolute;
-  width: 31px;
-}
-.brand__word {
-  font-family: var(--font-title);
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-.brand__word span {
-  color: var(--sand);
-}
-.brand__sub {
-  font-family: var(--font-title);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.48em;
-  margin-left: 0.48em;
-  margin-top: 8px;
+  display: block;
+  height: 60px;
+  width: auto;
 }
 .brand--compact {
-  align-items: flex-start;
+  height: 44px;
 }
-.brand--compact .brand__ears {
-  display: none;
-}
-.brand--compact .brand__word {
-  font-size: 25px;
-}
-/* Só a figura da marca, reduzida para caber na barra lateral recolhida (48 px úteis). */
-.brand--mark .brand__ears {
-  transform: scale(0.52);
+/* Só o símbolo, para caber na barra lateral recolhida (48 px úteis). */
+.brand--mark {
+  height: 36px;
 }
 
 .field {
@@ -1247,6 +1188,7 @@ button:disabled {
   z-index: 1;
 }
 .brand-panel__content .brand {
+  height: 72px;
   margin-bottom: 82px;
 }
 .brand-panel h1 {

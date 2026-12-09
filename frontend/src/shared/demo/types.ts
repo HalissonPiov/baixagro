@@ -50,7 +50,7 @@ export type PropertySetting = Timestamps & {
   dueDateWarningDays: number
 }
 
-export type MochosData = {
+export type BaixagroData = {
   quotes: MarketQuote[]
   directory: DirectoryEntry[]
   members: PropertyMember[]

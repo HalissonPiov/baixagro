@@ -1,1 +1,1 @@
-"""Mo$chos Pecuária API."""
+"""Baixagro API."""

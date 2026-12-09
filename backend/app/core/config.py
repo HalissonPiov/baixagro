@@ -11,7 +11,7 @@ SECRET_KEY_MIN_BYTES = 32
 
 
 class Settings(BaseSettings):
-    app_name: str = "Mo$chos Pecuária API"
+    app_name: str = "Baixagro API"
     environment: str = "development"
     database_url: str = "postgresql+psycopg://moschos:moschos@localhost:5432/moschos"
     secret_key: str = DEFAULT_SECRET_KEY
@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str | None = None
     smtp_password: str | None = None
-    smtp_from: str = "Mo$chos Pecuária <nao-responda@moschos.local>"
+    smtp_from: str = "Baixagro <nao-responda@baixagro.local>"
     smtp_starttls: bool = True
     # Fuso das datas de negócio ("hoje"): o produtor está no Brasil (app/core/datas.py).
     fuso_horario: str = "America/Sao_Paulo"

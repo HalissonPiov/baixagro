@@ -1,7 +1,7 @@
 [project]
 name = "moschos-api"
 version = "0.1.0"
-description = "API do Mo$chos Pecuária"
+description = "API do Baixagro"
 requires-python = ">=3.12"
 dependencies = [
   "alembic>=1.14,<2",

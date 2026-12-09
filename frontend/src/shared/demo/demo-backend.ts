@@ -1,4 +1,4 @@
-import type { MochosData } from '@/shared/demo/types'
+import type { BaixagroData } from '@/shared/demo/types'
 
 // Dados de demonstração das cotações, cadastros, membros, convites e parâmetros (Etapa 0.11).
 // Usados enquanto a API não entrega esses dados ou quando ela devolve listas vazias.
@@ -7,7 +7,7 @@ import type { MochosData } from '@/shared/demo/types'
 const stamp = '2026-11-20T12:00:00.000Z'
 const meta = { updatedAt: stamp, createdAt: stamp }
 
-export const demoData: MochosData = {
+export const demoData: BaixagroData = {
   quotes: [
     {
       id: 'demo-q1',
@@ -103,10 +103,10 @@ export const demoData: MochosData = {
 }
 
 /** Completa cada lista vazia com a de demonstração. */
-export function withDemoFallback(data: Partial<MochosData> | null | undefined): MochosData {
-  const pick = <K extends keyof MochosData>(key: K): MochosData[K] => {
+export function withDemoFallback(data: Partial<BaixagroData> | null | undefined): BaixagroData {
+  const pick = <K extends keyof BaixagroData>(key: K): BaixagroData[K] => {
     const value = data?.[key]
-    return Array.isArray(value) && value.length ? (value as MochosData[K]) : demoData[key]
+    return Array.isArray(value) && value.length ? (value as BaixagroData[K]) : demoData[key]
   }
   return {
     quotes: pick('quotes'),

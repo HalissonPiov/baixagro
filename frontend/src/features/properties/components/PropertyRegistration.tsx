@@ -143,7 +143,7 @@ export function DeclarationTerm({
           .
         </p>
         <p>
-          Você se responsabiliza pelos dados cadastrados. O Mo$chos usa dados e fotos das notas
+          Você se responsabiliza pelos dados cadastrados. O Baixagro usa dados e fotos das notas
           somente para prestar o serviço, proteger sua conta e melhorar a gestão, seguindo a LGPD.
         </p>
         <div className="help-note">

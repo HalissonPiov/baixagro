@@ -1185,7 +1185,7 @@ export default function SettingsPage() {
               </Button>
               <a
                 className="button button--secondary"
-                href={`https://wa.me/?text=${encodeURIComponent(`Convite para a ${property.name} no Mo$chos: ${inviteLink}`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(`Convite para a ${property.name} no Baixagro: ${inviteLink}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

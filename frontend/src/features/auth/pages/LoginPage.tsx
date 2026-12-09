@@ -250,13 +250,13 @@ export default function LoginPage() {
 
   return (
     <div className="login-page" ref={brandRef}>
-      <section className="brand-panel" aria-label="Mo$chos Pecuária">
+      <section className="brand-panel" aria-label="Baixagro">
         <div className="brand-panel__shape" aria-hidden="true">
           <span />
           <span />
         </div>
         <div className="brand-panel__content">
-          <Brand light />
+          <Brand light mono />
           <h1>
             Gestão que
             <br />

@@ -1,4 +1,4 @@
-# Front-end do Mo$chos: build com pnpm e Nginx servindo os arquivos e encaminhando a API.
+# Front-end do Baixagro: build com pnpm e Nginx servindo os arquivos e encaminhando a API.
 
 FROM node:22-alpine AS build
 WORKDIR /app

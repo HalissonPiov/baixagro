@@ -64,40 +64,32 @@ export function Field({ label, error, suffix, id, className = '', ...props }: Fi
 }
 
 /**
- * Marca do sistema. `compact` mostra só o nome; `mark` mostra só a figura (orelhas e
- * chifres), para espaços estreitos como a barra lateral recolhida.
+ * Marca Baixagro (arquivos em public/brand, vindos do kit de identidade).
+ * `light` usa a versão branca, para fundos azul-marinho; `compact` reduz a assinatura
+ * para cabeçalhos; `mark` mostra só o símbolo, para a barra lateral recolhida;
+ * `mono` (com `light`) deixa tudo branco, para fundos verdes onde o pasto sumiria.
  */
 export function Brand({
   light = false,
   compact = false,
   mark = false,
+  mono = false,
 }: {
   light?: boolean
   compact?: boolean
   mark?: boolean
+  mono?: boolean
 }) {
+  const cor = light ? (mono && !mark ? '-branco-mono' : '-branco') : ''
+  const src = mark ? `/brand/baixagro-icone${cor}.svg` : `/brand/baixagro-logo${cor}.svg`
   return (
-    <div
-      className={`brand ${light ? 'brand--light' : ''} ${compact ? 'brand--compact' : ''} ${mark ? 'brand--mark' : ''}`}
-      role="img"
-      aria-label="Mo$chos Pecuária"
-    >
-      <div className="brand__ears" aria-hidden="true">
-        <span />
-        <i />
-        <span />
-      </div>
-      {!mark && (
-        <div className="brand__word" aria-hidden="true">
-          MO<span>$</span>CHOS
-        </div>
-      )}
-      {!compact && !mark && (
-        <div className="brand__sub" aria-hidden="true">
-          PECUÁRIA
-        </div>
-      )}
-    </div>
+    <img
+      className={`brand ${compact ? 'brand--compact' : ''} ${mark ? 'brand--mark' : ''}`}
+      src={src}
+      alt="Baixagro"
+      width={mark ? 56 : 176}
+      height={mark ? 40 : 60}
+    />
   )
 }
 

@@ -22,7 +22,7 @@ import { useSair } from '@/features/auth/session'
 import { CowIcon } from '@/features/herd/components/CattleIcons'
 import { Toast } from '@/shared/ui/UI'
 
-const BRAND_MARK = '/assets/mochos-marca-verde.png'
+const BRAND_MARK = '/brand/baixagro-icone.svg'
 
 /** Avatar da propriedade na barra: o logo, ou um ícone quando não há logo (a marca verde some no fundo verde). */
 function AvatarDaPropriedade({ logo, size }: { logo: string; size: number }) {
@@ -287,7 +287,7 @@ function PropertySwitcher({
       role="group"
       aria-label="Trocar propriedade"
     >
-      <span className="property-switcher__label">TROCAR PROPRIEDADE</span>
+      <span className="property-switcher__label">Trocar propriedade</span>
       {items.map((item) => (
         <button
           key={item.id}
