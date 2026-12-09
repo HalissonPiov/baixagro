@@ -517,7 +517,7 @@ function EntryModal({
             Cancelar
           </Button>
           <Button type="submit" disabled={saving}>
-            {saving ? 'Salvando...' : 'Salvar entrada'}
+            {saving ? 'Salvando…' : 'Salvar entrada'}
           </Button>
         </div>
       </form>
@@ -688,7 +688,7 @@ function RemovalModal({
             Cancelar
           </Button>
           <Button type="submit" disabled={saving}>
-            {saving ? 'Salvando...' : 'Registrar baixa'}
+            {saving ? 'Salvando…' : 'Registrar baixa'}
           </Button>
         </div>
       </form>

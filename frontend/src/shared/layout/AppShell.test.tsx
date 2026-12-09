@@ -72,4 +72,44 @@ describe("estrutura do app", () => {
     expect(screen.queryByText(/lote bezerros sul/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/boi 047/i)).not.toBeInTheDocument();
   });
+
+  it("o botão Registrar reúne os quatro registros do dia a dia", async () => {
+    const { user, pathname } = renderRoute("/fazenda/baixada/resumo");
+    await screen.findByRole("heading", { level: 1 });
+
+    // Barra lateral e menu inferior abrem o mesmo menu.
+    const [registrar] = screen.getAllByRole("button", { name: "Registrar" });
+    await user.click(registrar);
+
+    const menu = within(await screen.findByRole("dialog", { name: "O que você quer registrar?" }));
+    expect(menu.getByRole("link", { name: /compra ou gasto/i })).toHaveAttribute(
+      "href",
+      "/fazenda/baixada/custos/nova-compra",
+    );
+    expect(menu.getByRole("link", { name: /venda de animais/i })).toHaveAttribute(
+      "href",
+      "/fazenda/baixada/vendas?acao=registrar",
+    );
+    expect(menu.getByRole("link", { name: /animal ou lote/i })).toHaveAttribute(
+      "href",
+      "/fazenda/baixada/rebanho/novo",
+    );
+    expect(menu.getByRole("link", { name: /cotação da arroba/i })).toHaveAttribute(
+      "href",
+      "/fazenda/baixada/mercado?acao=registrar",
+    );
+
+    await user.click(menu.getByRole("link", { name: /animal ou lote/i }));
+    expect(pathname()).toBe("/fazenda/baixada/rebanho/novo");
+  });
+
+  it("o Menu do celular dá acesso ao Mercado, às Configurações e à saída", async () => {
+    const { user } = renderRoute("/fazenda/baixada/resumo");
+    await screen.findByRole("heading", { level: 1 });
+
+    await user.click(screen.getByRole("button", { name: "Menu" }));
+
+    expect(screen.getAllByRole("link", { name: /mercado/i }).some((link) => link.textContent?.includes("Cotações da arroba"))).toBe(true);
+    expect(screen.getByRole("button", { name: "Sair da conta" })).toBeInTheDocument();
+  });
 });

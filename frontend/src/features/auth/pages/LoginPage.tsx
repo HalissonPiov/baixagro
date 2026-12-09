@@ -478,7 +478,7 @@ export default function LoginPage() {
                   onInput={() => errors.recover && setErrors({})}
                 />
                 <Button type="submit" disabled={sending}>
-                  {sending ? 'Enviando...' : 'Enviar link de recuperação'}
+                  {sending ? 'Enviando…' : 'Enviar link de recuperação'}
                 </Button>
                 <Button type="button" variant="ghost" onClick={() => changeView('form')}>
                   Voltar para entrar
@@ -565,7 +565,7 @@ export default function LoginPage() {
                   }
                 />
                 <Button type="submit" disabled={sending}>
-                  {sending ? 'Salvando...' : 'Salvar nova senha'}
+                  {sending ? 'Salvando…' : 'Salvar nova senha'}
                 </Button>
               </form>
             </SupportView>

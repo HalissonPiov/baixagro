@@ -8,7 +8,6 @@
 .sales-page small,
 .sales-page em,
 .financial-page small,
-.dashboard small,
 .sale-register-panel small,
 .sale-register-panel em,
 .sale-detail small,
@@ -66,12 +65,6 @@
 .sale-margin-row b,
 .forecast-row span,
 .forecast-row strong,
-.status-segment span,
-.due-soon-list p,
-.due-soon-list small,
-.due-soon-list .button,
-.market-pill em,
-.metric > small,
 .expense-row time,
 .expense-row div span,
 .donut span,
@@ -85,7 +78,6 @@
 }
 
 /* ---- Alvos de toque ≥ 48 px -------------------------------------------- */
-.due-soon-list .button,
 .fee-lines button,
 .fee-lines input,
 .sale-result-list button,
@@ -101,9 +93,6 @@
   display: inline-flex;
   justify-content: center;
   min-width: 48px;
-}
-.due-soon-list .button {
-  padding: 0 14px;
 }
 
 /* ---- Despesas da venda: rótulos visíveis ------------------------------- */
@@ -248,31 +237,6 @@ button.sale-margin-row {
   min-width: 4px;
 }
 
-/* ---- Resumo -------------------------------------------------------------- */
-.status-segment .status-badge {
-  font-size: 12px;
-}
-.lot-cost-list .cost-alert {
-  align-items: flex-end;
-  display: flex;
-  flex-direction: column;
-}
-.lot-cost-list .cost-alert svg,
-.due-soon-list .overdue strong svg {
-  height: 16px;
-  margin-right: 4px;
-  vertical-align: -3px;
-  width: 16px;
-}
-.due-soon-list .overdue strong {
-  color: var(--danger);
-}
-.dashboard-note {
-  color: var(--muted, #5b6157);
-  font-size: 13px;
-  margin: 8px 0;
-}
-
 /* ---- Cotação salva no preço da venda (pacote 8) ------------------------- */
 .saved-quote {
   display: grid;
@@ -376,58 +340,8 @@ button.sale-margin-row {
   }
 }
 
-/* Resumo (A2): sem previstos nem evolução, o custo por categoria ocupa a metade da linha. */
-.dashboard-grid.dashboard-grid--duas {
-  grid-template-columns: 1fr 1fr;
-}
-@media (max-width: 1023px) {
-  .dashboard-grid.dashboard-grid--duas {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---- Auditoria de interface (12/2026): Resumo ----------------------------- */
-/* Segmentos de status: o selo não quebra; os segmentos descem de linha quando faltar espaço. */
-.status-segments {
-  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
-}
-.status-segment .status-badge {
-  white-space: nowrap;
-}
-@media (max-width: 760px) {
-  .status-segment {
-    flex: 0 0 auto;
-    min-width: 150px;
-  }
-}
-/* Custo por lote: valor e nota alinhados à direita, na mesma coluna. */
-.lot-cost-list > button > span {
-  align-items: flex-end;
-}
-/* Atalhos: título acima dos cartões, para o texto de apoio caber sem reticências. */
-.quick-actions {
-  align-items: start;
-  gap: 16px;
-  grid-template-columns: 1fr;
-}
-.quick-actions__buttons strong {
-  font-size: 14px;
-}
-.quick-actions__buttons small {
-  font-size: 12px;
-  white-space: normal;
-}
 /* Legenda do custo por categoria: o valor não se parte no meio. */
 .donut-amount {
   white-space: nowrap;
-}
-/* Ritmo vertical do Resumo: o mesmo espaço (20 px) entre todos os blocos.
-   Antes, "Lotes por status" encostava nos indicadores. */
-.dashboard .metrics,
-.dashboard-status-panel,
-.dashboard-operational-grid {
-  margin-bottom: 20px;
-}
-.dashboard-operational-grid {
-  gap: 20px;
 }

@@ -514,7 +514,7 @@ export default function PurchasePage() {
         {loadFailed ? (
           <StateView type="error" onAction={() => window.location.reload()} />
         ) : destinations === null ? (
-          <StateView type="loading" title="Preparando a compra..." />
+          <StateView type="loading" title="Preparando a compra…" />
         ) : destinations.length === 0 ? (
           <StateView
             type="empty"
@@ -1741,7 +1741,7 @@ function ReviewStep({
           Voltar e editar
         </Button>
         <Button icon={<Check aria-hidden="true" />} onClick={requestSave} disabled={saving}>
-          {saving ? 'Salvando...' : 'Salvar compra'}
+          {saving ? 'Salvando…' : 'Salvar compra'}
         </Button>
       </div>
       <Modal

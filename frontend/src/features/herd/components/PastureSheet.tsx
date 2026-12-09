@@ -76,7 +76,7 @@ export default function PastureSheet({
   const state = carga.estado === 'carregando' ? 'loading' : carga.estado === 'erro' ? 'error' : null
   const onRetry = recarregar
   const [dialog, setDialog] = useState<Dialog>(null)
-  const [toast, setToast] = useState<string | null>(null)
+  const [toast, setToast] = useState<{ texto: string; erro?: boolean } | null>(null)
   const visible = list.filter((p) => showInactive || !p.inactive)
   const inactiveCount = list.filter((p) => p.inactive).length
 
@@ -96,7 +96,7 @@ export default function PastureSheet({
     try {
       await acao()
     } catch (erro) {
-      setToast(erro instanceof ApiError && erro.status !== 0 ? erro.message : MENSAGEM_FALHA)
+      setToast({ texto: erro instanceof ApiError && erro.status !== 0 ? erro.message : MENSAGEM_FALHA, erro: true })
     }
   }
 
@@ -108,7 +108,7 @@ export default function PastureSheet({
       ? await editarPasto(propertyId, edicao.id, dados)
       : await criarPasto(propertyId, dados)
     trocar(pasto)
-    setToast(edicao ? `Pasto renomeado para “${name}”.` : `Pasto “${name}” criado.`)
+    setToast({ texto: edicao ? `Pasto renomeado para “${name}”.` : `Pasto “${name}” criado.` })
     setDialog(null)
   }
 
@@ -156,7 +156,7 @@ export default function PastureSheet({
                         onClick={() =>
                           agir(async () => {
                             trocar(await alterarPastoAtivo(propertyId, pasture.id, true))
-                            setToast(`Pasto “${pasture.name}” reativado.`)
+                            setToast({ texto: `Pasto “${pasture.name}” reativado.` })
                           })
                         }
                       >
@@ -271,10 +271,10 @@ export default function PastureSheet({
                       await excluirPasto(propertyId, id)
                       if (carga.estado === 'pronto') definir(carga.dados.filter((p) => p.id !== id))
                       onChanged?.()
-                      setToast(`Pasto “${name}” excluído.`)
+                      setToast({ texto: `Pasto “${name}” excluído.` })
                     } else {
                       trocar(await alterarPastoAtivo(propertyId, id, false))
-                      setToast(`Pasto “${name}” inativado.`)
+                      setToast({ texto: `Pasto “${name}” inativado.` })
                     }
                   })
                 }}
@@ -285,7 +285,11 @@ export default function PastureSheet({
           </>
         )}
       </Modal>
-      <Toast message={toast} onClose={() => setToast(null)} />
+      <Toast
+        message={toast?.texto ?? null}
+        tone={toast?.erro ? 'error' : 'success'}
+        onClose={() => setToast(null)}
+      />
     </>
   )
 }
@@ -370,7 +374,7 @@ function PastureForm({
             Cancelar
           </Button>
           <Button type="submit" disabled={saving}>
-            {saving ? 'Salvando...' : editing ? 'Salvar' : 'Criar pasto'}
+            {saving ? 'Salvando…' : editing ? 'Salvar' : 'Criar pasto'}
           </Button>
         </div>
       </form>

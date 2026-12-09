@@ -912,7 +912,7 @@ function RecordForm({ record }: { record?: RegistroDetalhe }) {
                         value={notes}
                         onChange={(event) => setNotes(event.target.value)}
                         rows={5}
-                        placeholder="Informações importantes sobre o registro..."
+                        placeholder="Informações importantes sobre o registro…"
                       />
                     </label>
                     )}
@@ -1009,7 +1009,7 @@ function RecordForm({ record }: { record?: RegistroDetalhe }) {
                     </Button>
                     <Button onClick={finish} disabled={saving}>
                       {saving
-                        ? 'Salvando...'
+                        ? 'Salvando…'
                         : editing
                           ? 'Salvar alterações'
                           : mode === 'lot'

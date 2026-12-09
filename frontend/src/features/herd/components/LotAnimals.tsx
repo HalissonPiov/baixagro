@@ -551,7 +551,7 @@ function BulkEdit({
             Cancelar
           </Button>
           <Button type="submit" disabled={saving}>
-            {saving ? 'Aplicando...' : label}
+            {saving ? 'Aplicando…' : label}
           </Button>
         </div>
       </form>
@@ -823,7 +823,7 @@ function AnimalDetail({
               {weighingsState === 'error' ? (
                 <p className="rb-empty-line">Não foi possível carregar as pesagens agora.</p>
               ) : weighingsState === 'loading' ? (
-                <p className="rb-empty-line">Carregando as pesagens...</p>
+                <p className="rb-empty-line">Carregando as pesagens…</p>
               ) : items.length === 0 ? (
                 <p className="rb-empty-line">
                   Nenhuma pesagem registrada ainda.
@@ -887,7 +887,7 @@ function AnimalDetail({
             </Button>
             {!readonly && (
               <Button type="submit" disabled={saving}>
-                {saving ? 'Salvando...' : 'Salvar dados do animal'}
+                {saving ? 'Salvando…' : 'Salvar dados do animal'}
               </Button>
             )}
           </div>
@@ -1003,7 +1003,7 @@ function WeighingModal({
             Cancelar
           </Button>
           <Button type="submit" icon={<TrendingUp />} disabled={saving}>
-            {saving ? 'Registrando...' : 'Registrar pesagem'}
+            {saving ? 'Registrando…' : 'Registrar pesagem'}
           </Button>
         </div>
       </form>

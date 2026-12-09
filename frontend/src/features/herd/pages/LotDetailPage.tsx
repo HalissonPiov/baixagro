@@ -161,6 +161,7 @@ function LotDetail({
   const pastos = cargaPastos.estado === 'pronto' ? cargaPastos.dados : []
   const [params, setParams] = useSearchParams()
   const [helpOpen, setHelpOpen] = useState(false)
+  const [toastErro, setToastErro] = useState(false)
   const [toast, setToast] = useState<string | null>(() => {
     const saved = params.get('salvo')
     return saved && saved in savedMessages ? savedMessages[saved](registro) : null
@@ -218,6 +219,7 @@ function LotDetail({
       )
       return true
     } catch (erro) {
+      setToastErro(true)
       setToast(
         erro instanceof ApiError && erro.status === 409
           ? erro.message
@@ -230,8 +232,10 @@ function LotDetail({
   async function reactivate() {
     try {
       onChange(await alterarAtivo(propertyId, registro.id, true))
+      setToastErro(false)
       setToast(`${record.name} reativado.`)
     } catch {
+      setToastErro(true)
       setToast(`Não foi possível reativar ${record.name}. Tente de novo.`)
     }
   }
@@ -371,6 +375,29 @@ function LotDetail({
             </p>
           ))}
 
+        {/* Fixa no rodapé no computador; no celular fica aqui, no fluxo, para não somar ao menu inferior. */}
+        {(canBuy || canSell) && (
+          <div className="lot-fixed-actions">
+            {canBuy && (
+              <Button
+                variant="secondary"
+                icon={<Camera />}
+                onClick={() => navigate(`${base}/custos/nova-compra?lote=${record.slug}`)}
+              >
+                Registrar compra
+              </Button>
+            )}
+            {canSell && (
+              <Button
+                icon={<TrendingUp />}
+                onClick={() => navigate(`${base}/vendas?acao=registrar&lote=${record.slug}`)}
+              >
+                Registrar venda
+              </Button>
+            )}
+          </div>
+        )}
+
         <div className="lot-tabs" aria-label={`Informações do ${noun}`} role="tablist">
           {tabs.map(([key, label], index) => (
             <button
@@ -461,27 +488,6 @@ function LotDetail({
           )}
         </motion.div>
 
-        {(canBuy || canSell) && (
-          <div className="lot-fixed-actions">
-            {canBuy && (
-              <Button
-                variant="secondary"
-                icon={<Camera />}
-                onClick={() => navigate(`${base}/custos/nova-compra?lote=${record.slug}`)}
-              >
-                Registrar compra
-              </Button>
-            )}
-            {canSell && (
-              <Button
-                icon={<TrendingUp />}
-                onClick={() => navigate(`${base}/vendas?acao=registrar&lote=${record.slug}`)}
-              >
-                Registrar venda
-              </Button>
-            )}
-          </div>
-        )}
         {recursoLigado('correcaoJustificada') && (
           <LotCorrections propertyId={propertyId} registroId={registro.id} locked={record.locked} />
         )}
@@ -490,7 +496,7 @@ function LotDetail({
       <Modal open={helpOpen} onClose={() => setHelpOpen(false)} title="Como calculamos">
         <CalculationContent />
       </Modal>
-      <Toast message={toast} onClose={() => setToast(null)} />
+      <Toast message={toast} tone={toastErro ? 'error' : 'success'} onClose={() => setToast(null)} />
     </AppShell>
   )
 }
@@ -566,6 +572,7 @@ function Overview({
   const events = eventos.slice(0, 3)
   const age = individual ? idade(animal?.data_nascimento ?? null) : idadeMedia(registro)
   const weight = record.avgWeightKg
+  const [erroGta, setErroGta] = useState<string | null>(null)
   return (
     <div className="overview-grid">
       <section className="detail-panel">
@@ -652,7 +659,7 @@ function Overview({
                 className="gta-link"
                 onClick={() => {
                   void salvarArquivo(baixarGtaDoRegistro(propertyId, registro.id), registro.gta!.nome).catch(
-                    () => window.alert('Não foi possível baixar a GTA agora.'),
+                    () => setErroGta('Não foi possível baixar a GTA agora. Confira a internet e tente de novo.'),
                   )
                 }}
               >
@@ -748,6 +755,7 @@ function Overview({
           )}
         </section>
       )}
+      <Toast message={erroGta} tone="error" onClose={() => setErroGta(null)} />
     </div>
   )
 }
@@ -1061,7 +1069,7 @@ function Sales({
     return <StateView type="error" title="Não foi possível carregar as vendas" onAction={() => window.location.reload()} />
   }
   if (vendas === null) {
-    return <StateView type="loading" title="Buscando as vendas..." />
+    return <StateView type="loading" title="Buscando as vendas…" />
   }
   return (
     <div className="sales-layout">

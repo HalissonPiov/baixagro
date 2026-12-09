@@ -28,7 +28,7 @@ describe("Resumo da propriedade: dados da API (RF30)", () => {
 
     expect(obterResumo).toHaveBeenCalledWith("baixada");
     expect(listarRegistros).toHaveBeenCalledWith("baixada");
-    expect(screen.getByText("SEXTA-FEIRA, 20 DE NOVEMBRO")).toBeInTheDocument();
+    expect(screen.getByText("Sexta-feira, 20 de novembro")).toBeInTheDocument();
   });
 
   it("mostra cabeças em estoque, custo acumulado, custos do mês e margem", async () => {
@@ -63,12 +63,12 @@ describe("Resumo da propriedade: dados da API (RF30)", () => {
 
     for (const status of ["Em produção", "Pronto para venda", "Parcialmente vendido", "Vendido", "Encerrado"]) {
       expect(
-        screen.getByRole("button", { name: `1 registro em ${status}. Ver no Rebanho` }),
+        screen.getByRole("link", { name: `1 registro em ${status}. Ver no Rebanho` }),
       ).toBeInTheDocument();
     }
 
     await user.click(
-      screen.getByRole("button", { name: "1 registro em Parcialmente vendido. Ver no Rebanho" }),
+      screen.getByRole("link", { name: "1 registro em Parcialmente vendido. Ver no Rebanho" }),
     );
 
     expect(pathname()).toBe(`${base}/rebanho`);
@@ -122,11 +122,28 @@ describe("Resumo: cotação de referência (pacote 8)", () => {
     expect(screen.getByText(/registrada em 06\/11, há 14 dias · Escritório local/)).toBeInTheDocument();
   });
 
-  it("o custo por lote compara o equilíbrio com a cotação (RN28)", async () => {
+  it("cada lote diz, em frase, se vender hoje cobre o custo (RN28)", async () => {
     await abrirResumo();
 
-    const safra = await screen.findByRole("button", { name: /^Lote Safra 24/ });
-    expect(safra).toHaveTextContent(/Equilíbrio R\$ [\d.,]+ \/ @ abaixo da cotação de referência/);
+    const safra = await screen.findByRole("link", { name: /^Lote Safra 24/ });
+    expect(safra).toHaveTextContent("Vender hoje cobre o custo");
+    expect(safra).toHaveTextContent(/Sobram R\$ [\d.,]+ por arroba acima do equilíbrio de R\$ [\d.,]+/);
+  });
+
+  it("lote com cotação abaixo do equilíbrio aparece em Hoje na fazenda", async () => {
+    await abrirResumo();
+
+    const hoje = screen.getByRole("region", { name: "Hoje na fazenda" });
+    const aviso = within(hoje).getByText(/^Vender hoje dá prejuízo em \d+ lotes?$/).closest("li")!;
+    expect(within(aviso).getByRole("link", { name: "Ver os lotes" })).toHaveAttribute("href", "#seus-lotes");
+    const lotes = screen.getByRole("region", { name: "Seus lotes" });
+    const comPrejuizo = within(lotes)
+      .getAllByRole("link")
+      .filter((link) => link.textContent?.includes("Vender hoje dá prejuízo"));
+    expect(comPrejuizo.length).toBeGreaterThan(0);
+    expect(comPrejuizo[0]).toHaveTextContent(/O lote precisa de R\$ [\d.,]+ por arroba; a cotação está R\$ [\d.,]+ abaixo\./);
+    // O nome do lote com prejuízo aparece no aviso.
+    expect(aviso).toHaveTextContent(comPrejuizo[0].textContent!.split(/\d+ cabeça/)[0]);
   });
 
   it("sem cotação, não há comparativo e o cartão convida a registrar", async () => {
@@ -139,8 +156,14 @@ describe("Resumo: cotação de referência (pacote 8)", () => {
     await abrirResumo();
 
     expect(await screen.findByText(/Nenhuma cotação de Minas Gerais registrada/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^Lote Safra 24/ })).toHaveTextContent(
-      "Ponto de equilíbrio do saldo",
+    expect(screen.getByRole("link", { name: /^Lote Safra 24/ })).toHaveTextContent(
+      "Registre a cotação para comparar com o preço de hoje.",
+    );
+    const hoje = screen.getByRole("region", { name: "Hoje na fazenda" });
+    expect(within(hoje).getByText("Registre a cotação da arroba")).toBeInTheDocument();
+    expect(within(hoje).getByRole("link", { name: "Registrar cotação" })).toHaveAttribute(
+      "href",
+      `${base}/mercado?acao=registrar`,
     );
   });
 });
@@ -150,7 +173,7 @@ describe("Resumo: partes de outros pacotes ficam ocultas", () => {
     await abrirResumo();
 
     expect(screen.queryByRole("heading", { name: "Evolução do custo mensal" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /simular venda/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /simular venda/i })).toHaveAttribute("href", `${base}/vendas?aba=simulador`);
   });
 
   it("“Como calculamos” explica o custo por cabeça com o exemplo de 10 animais", async () => {
@@ -168,14 +191,14 @@ describe("Resumo: gastos previstos (A6: RF14, RN11)", () => {
   it("avisa o previsto que chegou à data e lista os dos próximos 30 dias", async () => {
     const { user } = await abrirResumo();
 
-    const aviso = screen.getByText("A CONFIRMAR").closest("section")!;
-    expect(aviso).toHaveTextContent("1A CONFIRMARTem gasto previsto esperando você");
+    const aviso = screen.getByText("Tem gasto previsto esperando você").closest("li")!;
+    expect(aviso).toHaveTextContent("Confira se aconteceu e informe o valor final.");
     const previstos = screen.getByRole("heading", { name: "Gastos previstos" }).closest("section")!;
     expect(previstos).toHaveTextContent("15/12Manutenção do curralSanidade · Lote Bezerros SulR$ 850,00");
     expect(previstos).not.toHaveTextContent("Ração mensal");
     expect(within(previstos).getByText("Total previsto").parentElement).toHaveTextContent("R$ 850,00");
 
-    await user.click(within(aviso as HTMLElement).getByRole("button", { name: /revisar lançamentos/i }));
+    await user.click(within(aviso as HTMLElement).getByRole("link", { name: /revisar gastos previstos/i }));
     expect(await screen.findByRole("tab", { name: /a confirmar/i })).toHaveAttribute("aria-selected", "true");
   });
 
@@ -184,7 +207,7 @@ describe("Resumo: gastos previstos (A6: RF14, RN11)", () => {
     vi.mocked(obterResumo).mockResolvedValueOnce({ ...resumo, previstos: [] });
     await abrirResumo();
 
-    expect(screen.queryByText("A CONFIRMAR")).not.toBeInTheDocument();
+    expect(screen.queryByText(/esperando você/)).not.toBeInTheDocument();
     expect(screen.getByText("Nenhum gasto previsto para os próximos 30 dias.")).toBeInTheDocument();
   });
 });
@@ -192,9 +215,9 @@ describe("Resumo: gastos previstos (A6: RF14, RN11)", () => {
 describe("Resumo: próximos vencimentos (A2: RF15, RN13)", () => {
   it("lista os a pagar dentro dos dias de aviso, com o vencido em destaque", async () => {
     await abrirResumo();
-    const vencimentos = screen.getByRole("heading", { name: "Próximos vencimentos" }).closest("section")!;
+    const vencimentos = screen.getByRole("region", { name: "Hoje na fazenda" });
 
-    expect(within(vencimentos).getByText("AVISO DE 7 DIAS")).toBeInTheDocument();
+    expect(vencimentos).toHaveTextContent("Contas que vencem em até 7 dias");
     expect(vencimentos).toHaveTextContent("Vacina contra clostridiose · Lote Safra 24");
     expect(vencimentos).toHaveTextContent("Vencida em 18/11, há 2 dias · R$ 786,45");
     expect(vencimentos).toHaveTextContent("Vence em 25/11 · R$ 2.150,00");
@@ -202,7 +225,7 @@ describe("Resumo: próximos vencimentos (A2: RF15, RN13)", () => {
 
   it("marcar como pago grava na API com a data de hoje e recarrega o Resumo", async () => {
     const { user } = await abrirResumo();
-    const vencimentos = screen.getByRole("heading", { name: "Próximos vencimentos" }).closest("section")!;
+    const vencimentos = screen.getByRole("region", { name: "Hoje na fazenda" });
 
     await user.click(within(vencimentos).getAllByRole("button", { name: "Marcar como pago" })[0]);
 

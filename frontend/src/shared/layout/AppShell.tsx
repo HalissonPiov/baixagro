@@ -3,17 +3,18 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import {
   BarChart3,
   Building2,
-  Camera,
   ChevronDown,
   Check,
   LogOut,
   MapPin,
   Menu,
+  Plus,
   ReceiptText,
   Settings,
   ShoppingBag,
   Store,
 } from 'lucide-react'
+import RegisterMenu from '@/shared/layout/RegisterMenu'
 import { Brand, Button } from '@/shared/ui/UI'
 import { useActiveProperty } from '@/shared/routing/navigation'
 import type { PropertyId, PropertyInfo } from '@/shared/demo/data'
@@ -61,6 +62,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false)
   const [switchOpen, setSwitchOpen] = useState<'sidebar' | 'mobile' | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [registerOpen, setRegisterOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const navigate = useNavigate()
   const location = useLocation()
@@ -163,11 +165,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
         </nav>
         <Button
           className="sidebar__purchase"
-          icon={<Camera aria-hidden="true" />}
-          onClick={() => navigate(`${base}/custos/nova-compra`)}
-          aria-label={collapsed ? 'Registrar compra' : undefined}
+          icon={<Plus aria-hidden="true" />}
+          onClick={() => setRegisterOpen(true)}
+          aria-haspopup="dialog"
+          aria-label={collapsed ? 'Registrar' : undefined}
         >
-          <span>Registrar compra</span>
+          <span>Registrar</span>
         </Button>
         <button
           className={`sidebar__logout ${collapsed ? 'sidebar__logout--icon' : ''}`}
@@ -201,24 +204,35 @@ export default function AppShell({ children }: { children: ReactNode }) {
           )}
         </div>
         <div className="mobile-account" ref={accountRef}>
+          {/* As áreas que não cabem no menu inferior ficam aqui, com nome escrito. */}
           <button
             className="mobile-settings"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Menu da conta"
             aria-haspopup="true"
             aria-expanded={mobileMenuOpen}
           >
-            <Settings aria-hidden="true" />
+            <Menu aria-hidden="true" />
+            <span>Menu</span>
           </button>
           {mobileMenuOpen && (
             <div className="mobile-account-menu">
+              <Link to={`${base}/mercado`} onClick={() => setMobileMenuOpen(false)}>
+                <Store aria-hidden="true" />
+                <span>
+                  Mercado
+                  <small>Cotações da arroba</small>
+                </span>
+              </Link>
               <Link to={`${base}/configuracoes`} onClick={() => setMobileMenuOpen(false)}>
                 <Settings aria-hidden="true" />
-                Configurações
+                <span>
+                  Configurações
+                  <small>Conta, propriedade e cálculos</small>
+                </span>
               </Link>
               <button onClick={logout}>
                 <LogOut aria-hidden="true" />
-                Sair
+                <span>Sair da conta</span>
               </button>
             </div>
           )}
@@ -234,14 +248,15 @@ export default function AppShell({ children }: { children: ReactNode }) {
             <span>{label}</span>
           </NavLink>
         ))}
-        <Link
-          className="bottom-nav__camera"
-          to={`${base}/custos/nova-compra`}
-          aria-label="Registrar compra"
+        <button
+          type="button"
+          className="bottom-nav__register"
+          onClick={() => setRegisterOpen(true)}
+          aria-haspopup="dialog"
         >
-          <Camera aria-hidden="true" />
-          <span>Compra</span>
-        </Link>
+          <Plus aria-hidden="true" />
+          <span>Registrar</span>
+        </button>
         {navItems.slice(2, 4).map(({ to, label, icon: Icon }) => (
           <NavLink key={label} to={to}>
             <Icon aria-hidden="true" />
@@ -249,6 +264,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           </NavLink>
         ))}
       </nav>
+      <RegisterMenu open={registerOpen} onClose={() => setRegisterOpen(false)} base={base} />
       <Toast message={toast} onClose={() => setToast(null)} />
     </div>
   )

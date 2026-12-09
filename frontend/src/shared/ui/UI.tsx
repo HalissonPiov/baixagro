@@ -156,7 +156,7 @@ export function Toast({
 
 const stateDefaults = {
   loading: {
-    title: 'Buscando seus dados...',
+    title: 'Buscando seus dados…',
     text: 'Isso deve levar só um instante.',
     actionLabel: '',
   },

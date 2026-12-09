@@ -650,7 +650,7 @@ export default function CostsPage() {
 
   let content: ReactNode
   if (load === 'loading') {
-    content = <StateView type="loading" title="Buscando os custos..." />
+    content = <StateView type="loading" title="Buscando os custos…" />
   } else if (load === 'error') {
     content = <StateView type="error" onAction={() => setAttempt((value) => value + 1)} />
   } else if (tab === 'lancamentos' && entries.length === 0) {
@@ -2505,7 +2505,7 @@ function ProjectionTab({ propertyId }: { propertyId: string }) {
   }
 
   if (failed) return <StateView type="error" title="Não foi possível carregar a projeção." />
-  if (!data) return <StateView type="loading" title="Calculando a projeção..." />
+  if (!data) return <StateView type="loading" title="Calculando a projeção…" />
 
   const columns = data.meses.map((mes) => {
     const [year, month] = mes.mes.split('-').map(Number)

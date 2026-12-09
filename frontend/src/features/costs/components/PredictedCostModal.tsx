@@ -200,7 +200,7 @@ export default function PredictedCostModal({
   if (loadFailed) {
     content = <StateView type="error" title="Não foi possível carregar os lotes e as categorias." />
   } else if (destinations === null) {
-    content = <StateView type="loading" title="Buscando lotes e categorias..." />
+    content = <StateView type="loading" title="Buscando lotes e categorias…" />
   } else if (destinations.length === 0) {
     content = (
       <StateView

@@ -37,6 +37,6 @@ describe("StateView", () => {
   it("no carregamento, anuncia o estado para leitores de tela", () => {
     render(<StateView type="loading" />);
 
-    expect(screen.getByRole("status")).toHaveTextContent("Buscando seus dados...");
+    expect(screen.getByRole("status")).toHaveTextContent("Buscando seus dados…");
   });
 });

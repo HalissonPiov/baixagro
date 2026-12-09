@@ -214,6 +214,7 @@ export default function MarketPage() {
   const manualOpen = params.get('acao') === 'registrar'
   const [favorite, setFavorite] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [toastErro, setToastErro] = useState(false)
   const today = hojeIso()
   const { referencia, recarregar: recarregarReferencia } = useCotacaoDeReferencia(propertyId)
   const quote = referencia?.cotacao ?? null
@@ -355,6 +356,7 @@ export default function MarketPage() {
         : await registrarCotacao(propertyId, dados)
       setDuplicate(null)
       closeForm()
+      setToastErro(false)
       setToast(
         editingId
           ? salva.substituida
@@ -387,10 +389,12 @@ export default function MarketPage() {
     setSaving(true)
     try {
       await excluirCotacao(propertyId, deleting.id)
+      setToastErro(false)
       setToast('Cotação excluída do histórico.')
       carregar()
       recarregarReferencia()
     } catch (erro) {
+      setToastErro(true)
       setToast(erro instanceof ApiError ? erro.message : 'Não foi possível excluir a cotação.')
     } finally {
       setDeleting(null)
@@ -874,7 +878,7 @@ export default function MarketPage() {
           </Button>
         </div>
       </Modal>
-      <Toast message={toast} onClose={() => setToast(null)} />
+      <Toast message={toast} tone={toastErro ? 'error' : 'success'} onClose={() => setToast(null)} />
     </AppShell>
   )
 }

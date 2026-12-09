@@ -111,20 +111,6 @@ a.property-card__main {
   min-height: 48px;
   text-decoration: none;
 }
-.mobile-account-menu a,
-.mobile-account-menu button {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  color: var(--navy);
-  display: flex;
-  font-size: 13px;
-  gap: 9px;
-  min-height: 48px;
-  padding: 0 10px;
-  text-decoration: none;
-  width: 100%;
-}
 @media (max-width: 767px) {
   .mobile-header .property-switch-wrap {
     flex: 1;
@@ -132,15 +118,6 @@ a.property-card__main {
   }
   .mobile-account {
     margin-left: auto;
-  }
-  .mobile-settings {
-    height: 48px;
-    width: 48px;
-  }
-  .bottom-nav a {
-    font-size: 12px;
-    /* Rótulos na mesma linha de base, inclusive o do botão da câmera, que tem ícone maior. */
-    justify-content: flex-end;
   }
 }
 
