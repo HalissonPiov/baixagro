@@ -24,6 +24,12 @@ from sqlalchemy.orm import Session
 from alembic import command
 from app.core.config import get_settings
 
+# A fazenda de teste no cadastro abre uma thread na subida da API que usaria a mesma sessão
+# dos testes ao mesmo tempo ("concurrent operations are not permitted"). Fica desligada aqui,
+# mesmo que o .env ou o docker compose a liguem; os testes que precisam dela ligam por monkeypatch.
+os.environ["FAZENDA_DE_TESTE_NO_CADASTRO"] = "false"
+get_settings.cache_clear()
+
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 TEST_DATABASE_NAME = "baixagro_test"
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL") or (

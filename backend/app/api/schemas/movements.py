@@ -36,7 +36,9 @@ class BaixaIn(BaseModel):
 
 
 class IndividualizarIn(BaseModel):
-    identificacao: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+    identificacao: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)
+    ]
     data_separacao: date
 
 

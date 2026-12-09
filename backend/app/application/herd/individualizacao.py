@@ -128,7 +128,8 @@ def individualizar_animal(
     )
     repositorio.adicionar(novo, [copia])
     # O histórico de pesagens acompanha o animal.
-    session.execute(update(Pesagem).where(Pesagem.animal_id == animal.id).values(animal_id=copia.id))
+    session.execute(
+        update(Pesagem).where(Pesagem.animal_id == animal.id).values(animal_id=copia.id)
+    )
     _salvar(session)
     return obter_registro(session, propriedade_id, novo.id)
-
