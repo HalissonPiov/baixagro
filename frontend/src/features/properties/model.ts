@@ -5,7 +5,7 @@ import type { Propriedade } from '@/features/properties/api'
 export const VERSAO_TERMO = '1.0'
 
 /** Por usuário: duas contas no mesmo aparelho não misturam a preferência. */
-const chaveUltima = (usuarioId: number) => `moschos:ultima-propriedade:${usuarioId}`
+const chaveUltima = (usuarioId: number) => `baixagro:ultima-propriedade:${usuarioId}`
 
 /** Última propriedade aberta neste aparelho (P6): só preferência de tela, nunca autorização. */
 export function lerUltimaPropriedade(usuarioId: number): string | null {

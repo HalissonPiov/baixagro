@@ -28,7 +28,7 @@ NOVA_SENHA = "capim-novo-2027"
 @pytest.fixture(autouse=True)
 def log_do_email_ligado() -> None:
     """O fileConfig do Alembic (migrations dos testes) desliga loggers já criados."""
-    logging.getLogger("moschos.email").disabled = False
+    logging.getLogger("baixagro.email").disabled = False
 
 
 @pytest.fixture
@@ -177,7 +177,7 @@ def test_sem_smtp_o_email_vai_para_o_log(
     monkeypatch.setattr(get_settings(), "brevo_api_key", None)
     monkeypatch.setattr(get_settings(), "smtp_host", None)
 
-    with caplog.at_level(logging.WARNING, logger="moschos.email"):
+    with caplog.at_level(logging.WARNING, logger="baixagro.email"):
         enviar_email("ana@exemplo.com", "Assunto", "corpo com link")
 
     assert "Envio de e-mail não configurado" in caplog.text
@@ -233,7 +233,7 @@ def test_falha_no_smtp_e_registrada_sem_derrubar_quem_chama(
     monkeypatch.setattr(get_settings(), "smtp_host", "smtp.exemplo.com")
     monkeypatch.setattr(smtplib, "SMTP", quebra)
 
-    with caplog.at_level(logging.ERROR, logger="moschos.email"):
+    with caplog.at_level(logging.ERROR, logger="baixagro.email"):
         enviar_email("ana@exemplo.com", "Redefinir", "texto")
 
     assert "Falha ao enviar o e-mail" in caplog.text
@@ -282,7 +282,7 @@ def test_falha_no_brevo_e_registrada_sem_derrubar_quem_chama(
     monkeypatch.setattr(get_settings(), "brevo_api_key", "chave-brevo")
     monkeypatch.setattr(urllib.request, "urlopen", recusa)
 
-    with caplog.at_level(logging.ERROR, logger="moschos.email"):
+    with caplog.at_level(logging.ERROR, logger="baixagro.email"):
         enviar_email("ana@exemplo.com", "Redefinir", "texto")
 
     assert "Brevo recusou" in caplog.text

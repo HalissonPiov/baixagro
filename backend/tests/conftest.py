@@ -2,7 +2,7 @@
 
 Os testes marcados com ``db`` usam um PostgreSQL real, em um banco separado. O endereço
 vem de TEST_DATABASE_URL; sem ela, é o mesmo servidor e as mesmas credenciais de
-DATABASE_URL (backend/.env), com o banco ``moschos_test``. O banco é recriado pela
+DATABASE_URL (backend/.env), com o banco ``baixagro_test``. O banco é recriado pela
 migration Alembic no início da sessão de testes.
 
 Só pulam localmente quando o servidor está fora do ar. Credenciais erradas fazem os testes
@@ -25,7 +25,7 @@ from alembic import command
 from app.core.config import get_settings
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-TEST_DATABASE_NAME = "moschos_test"
+TEST_DATABASE_NAME = "baixagro_test"
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL") or (
     make_url(get_settings().database_url)
     .set(database=TEST_DATABASE_NAME)

@@ -23,7 +23,7 @@ Dinheiro não pode ter erro de arredondamento acumulado: a soma das alocações 
 
 - **Calcular na leitura, sem gravar:** o valor nunca desatualiza, mas cada tela de venda, painel ou relatório teria de reprocessar toda a história do lote. Além disso, não haveria um valor fixo para auditar após a venda total (RN05).
 - **Gravar uma vez e nunca recalcular:** é simples, mas um custo lançado com atraso ficaria fora de todas as vendas já feitas, e as margens ficariam erradas.
-- **Gatilho no banco:** a regra é extensa e dependente da ordem dos eventos. Ela ficaria difícil de testar e espalhada fora do domínio, contrariando docs/arquitetura.md.
+- **Gatilho no banco:** a regra é extensa e dependente da ordem dos eventos. Ela ficaria difícil de testar e espalhada fora do domínio, contrariando docs/artefatos-passados/arquitetura.md.
 
 ## Consequências
 

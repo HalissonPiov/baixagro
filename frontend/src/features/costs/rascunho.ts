@@ -12,7 +12,7 @@ export type RascunhoDaCompra<N = unknown, I = unknown> = {
   itens: I[]
 }
 
-const chave = (propriedadeId: string) => `moschos:rascunho-compra:${propriedadeId}`
+const chave = (propriedadeId: string) => `baixagro:rascunho-compra:${propriedadeId}`
 
 export function lerRascunho<N, I>(propriedadeId: string): RascunhoDaCompra<N, I> | null {
   try {

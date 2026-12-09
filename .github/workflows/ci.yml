@@ -17,18 +17,19 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: moschos_test
-          POSTGRES_USER: moschos
-          POSTGRES_PASSWORD: moschos
+          POSTGRES_DB: baixagro_test
+          POSTGRES_USER: baixagro_ci
+          # Banco descartável, criado só para o job; não é segredo de nenhum ambiente.
+          POSTGRES_PASSWORD: baixagro_ci_temporario
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U moschos -d moschos_test"
+          --health-cmd "pg_isready -U baixagro_ci -d baixagro_test"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      TEST_DATABASE_URL: postgresql+psycopg://moschos:moschos@localhost:5432/moschos_test
+      TEST_DATABASE_URL: postgresql+psycopg://baixagro_ci:baixagro_ci_temporario@localhost:5432/baixagro_test
     defaults:
       run:
         working-directory: backend

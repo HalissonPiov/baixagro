@@ -105,8 +105,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const openPurchase = () => navigate(`${base}/custos/nova-compra`)
-    window.addEventListener('mochos:purchase', openPurchase)
-    return () => window.removeEventListener('mochos:purchase', openPurchase)
+    window.addEventListener('baixagro:purchase', openPurchase)
+    return () => window.removeEventListener('baixagro:purchase', openPurchase)
   }, [navigate, base])
 
   return (

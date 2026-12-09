@@ -15,7 +15,7 @@ from email.utils import parseaddr
 
 from app.core.config import get_settings
 
-log = logging.getLogger("moschos.email")
+log = logging.getLogger("baixagro.email")
 
 BREVO_URL = "https://api.brevo.com/v3/smtp/email"
 
@@ -72,7 +72,7 @@ def _enviar_pelo_brevo(para: str, assunto: str, texto: str) -> None:
         headers={
             "api-key": config.brevo_api_key,
             "Content-Type": "application/json",
-            "User-Agent": "moschos-pecuaria",
+            "User-Agent": "baixagro",
         },
     )
     try:

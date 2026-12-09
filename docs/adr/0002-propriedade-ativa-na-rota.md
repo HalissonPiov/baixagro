@@ -24,7 +24,7 @@ Isso significa que toda requisição precisa responder a duas perguntas: qual é
 
 ## Consequências
 
-- O isolamento fica concentrado em um ponto, a dependência, e é fácil de testar. Todo endpoint ganha um teste de acesso a outra propriedade, que deve receber 404 (seção Testes de docs/arquitetura.md).
+- O isolamento fica concentrado em um ponto, a dependência, e é fácil de testar. Todo endpoint ganha um teste de acesso a outra propriedade, que deve receber 404 (seção Testes de docs/artefatos-passados/arquitetura.md).
 - Remover um membro corta o acesso na requisição seguinte, sem esperar o token expirar.
 - O vínculo é consultado a cada requisição. Essa consulta é feita pela chave primária e não pesa no volume do MVP.
 - As URLs ficam mais longas, e o adaptador HTTP do front-end monta o prefixo a partir da propriedade ativa.

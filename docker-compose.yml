@@ -2,9 +2,10 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-moschos}
-      POSTGRES_USER: ${POSTGRES_USER:-moschos}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-moschos}
+      POSTGRES_DB: ${POSTGRES_DB:-baixagro}
+      POSTGRES_USER: ${POSTGRES_USER:-baixagro}
+      # Sem valor padrão: defina POSTGRES_PASSWORD no .env (veja .env.example).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     ports:
@@ -21,7 +22,7 @@ services:
       - path: .env
         required: false
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-moschos}:${POSTGRES_PASSWORD:-moschos}@db:5432/${POSTGRES_DB:-moschos}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-baixagro}:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@db:5432/${POSTGRES_DB:-baixagro}
       FRONTEND_ORIGINS: http://localhost:5173,http://localhost:4173,http://localhost:${WEB_PORT:-3000}
       # Fotos das notas: volume privado, nunca servido como arquivo estático (ADR 0006).
       UPLOAD_DIR: /app/uploads

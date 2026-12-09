@@ -1,5 +1,5 @@
 [project]
-name = "moschos-api"
+name = "baixagro-api"
 version = "0.1.0"
 description = "API do Baixagro"
 requires-python = ">=3.12"

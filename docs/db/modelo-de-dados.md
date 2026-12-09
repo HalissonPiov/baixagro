@@ -94,7 +94,7 @@
 | Saldo maior que zero e existe venda não estornada | Parcialmente vendido |
 | Nos demais casos | O valor de `situacao_producao` |
 
-Saldo zero **sem** venda não estornada (todos os animais baixados por morte ou descarte): a regra acima mostraria a última decisão do produtor, o que engana. Nesse caso o status exibido é **"Encerrado"**. É um quinto status exibido, além dos quatro da RN02, registrado no controle de mudanças do escopo (docs/gestao/escopo.md). Não muda o banco.
+Saldo zero **sem** venda não estornada (todos os animais baixados por morte ou descarte): a regra acima mostraria a última decisão do produtor, o que engana. Nesse caso o status exibido é **"Encerrado"**. É um quinto status exibido, além dos quatro da RN02, registrado no controle de mudanças do escopo (docs/artefatos-passados/gestao/escopo.md). Não muda o banco.
 
 | Condição | Status exibido |
 | --- | --- |

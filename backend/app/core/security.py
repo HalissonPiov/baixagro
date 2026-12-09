@@ -16,7 +16,7 @@ from app.core.config import get_settings
 
 TipoToken = Literal["access", "refresh"]
 ALGORITMO = "HS256"
-NOME_COOKIE_REFRESH = "moschos_refresh"
+NOME_COOKIE_REFRESH = "baixagro_refresh"
 
 _hasher = PasswordHash.recommended()
 

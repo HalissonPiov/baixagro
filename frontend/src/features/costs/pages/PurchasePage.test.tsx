@@ -530,7 +530,7 @@ describe("Registrar compra — com a foto da nota (RF09, RNF06, RNF07)", () => {
 });
 
 describe("Registrar compra — resiliência (A14: RNF10)", () => {
-  const chaveDoRascunho = "moschos:rascunho-compra:baixada";
+  const chaveDoRascunho = "baixagro:rascunho-compra:baixada";
 
   beforeEach(() => {
     localStorage.clear();

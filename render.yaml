@@ -1,7 +1,10 @@
-# Blueprint da Render (plano gratuito). Veja docs/deploy.md.
+# Blueprint da Render (plano gratuito) do Baixagro. Passo a passo em docs/deploy.md.
+# Cria dois serviços: baixagro-api (FastAPI em Docker) e baixagro-web (React estático).
+# Os valores marcados com "sync: false" são pedidos no painel da Render na criação:
+# nenhuma credencial fica neste arquivo.
 services:
   - type: web
-    name: moschos-api
+    name: baixagro-api
     runtime: docker
     plan: free
     dockerContext: ./backend
@@ -26,11 +29,12 @@ services:
         sync: false
       # Endereço do front-end, sem barra no final. Com os rewrites a API é chamada na mesma
       # origem, mas a origem fica liberada por segurança.
+      # Ex.: https://baixagro-web.onrender.com (ou o domínio próprio).
       - key: FRONTEND_ORIGINS
-        value: https://moschos-pecuaria.onrender.com
+        sync: false
       # Endereço do app nos links dos e-mails de recuperação de senha (RF02).
       - key: PUBLIC_URL
-        value: https://moschos-pecuaria.onrender.com
+        sync: false
       # Envio de e-mail pelo Brevo (HTTPS; o plano gratuito da Render bloqueia SMTP).
       # Preencha no painel. SMTP_FROM deve ser um remetente validado no Brevo, ex.:
       # Baixagro <seu.email@gmail.com>. Com e-mail gratuito, o Brevo troca o remetente
@@ -41,7 +45,7 @@ services:
         sync: false
 
   - type: web
-    name: moschos-pecuaria
+    name: baixagro-web
     runtime: static
     rootDir: frontend
     # O corepack não grava em /usr/bin no build da Render (sistema de arquivos somente leitura).
@@ -54,24 +58,24 @@ services:
       - key: NODE_VERSION
         value: "22"
     routes:
-      # Troque moschos-api pelo nome real do serviço, se a Render acrescentar sufixo.
+      # Troque baixagro-api pelo nome real do serviço, se a Render acrescentar sufixo.
       - type: rewrite
         source: /auth/*
-        destination: https://moschos-api.onrender.com/auth/*
+        destination: https://baixagro-api.onrender.com/auth/*
       # "/properties" e "/health" sem barra não casam com "/properties/*" e "/health/*":
       # cada um precisa de regra própria, senão caem no fallback e a API não é chamada.
       - type: rewrite
         source: /properties
-        destination: https://moschos-api.onrender.com/properties
+        destination: https://baixagro-api.onrender.com/properties
       - type: rewrite
         source: /properties/*
-        destination: https://moschos-api.onrender.com/properties/*
+        destination: https://baixagro-api.onrender.com/properties/*
       - type: rewrite
         source: /health
-        destination: https://moschos-api.onrender.com/health
+        destination: https://baixagro-api.onrender.com/health
       - type: rewrite
         source: /health/*
-        destination: https://moschos-api.onrender.com/health/*
+        destination: https://baixagro-api.onrender.com/health/*
       # Fallback do React Router. Fica por último.
       - type: rewrite
         source: /*

@@ -6,14 +6,14 @@ from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Só para desenvolvimento. O HS256 pede uma chave de pelo menos 32 bytes (RFC 7518).
-DEFAULT_SECRET_KEY = "dev-only-change-me-before-production-moschos"
+DEFAULT_SECRET_KEY = "dev-only-change-me-before-production-baixagro"
 SECRET_KEY_MIN_BYTES = 32
 
 
 class Settings(BaseSettings):
     app_name: str = "Baixagro API"
     environment: str = "development"
-    database_url: str = "postgresql+psycopg://moschos:moschos@localhost:5432/moschos"
+    database_url: str = "postgresql+psycopg://baixagro:baixagro@localhost:5432/baixagro"
     secret_key: str = DEFAULT_SECRET_KEY
     access_token_minutes: int = 15
     refresh_token_days: int = 7
