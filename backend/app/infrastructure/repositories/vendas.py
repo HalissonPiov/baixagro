@@ -72,6 +72,7 @@ class VendaRepository:
                     valor=mov.custo_aquisicao if entrada else 0,
                     cabecas=mov.quantidade,
                     morte=mov.tipo == TipoMovimentacao.BAIXA_MORTE,
+                    transferencia=mov.tipo == TipoMovimentacao.INDIVIDUALIZACAO,
                 )
             )
         for venda in self.vendas_ativas(registro.id):

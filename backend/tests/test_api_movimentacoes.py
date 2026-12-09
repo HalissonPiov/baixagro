@@ -388,3 +388,51 @@ def test_morte_registra_o_custo_perdido_e_o_estorno_zera(fazenda: Fazenda) -> No
     estorno = fazenda.post(f"/records/{lote['id']}/movements/{morte.json()['id']}/estorno", {})
     assert estorno.status_code == 200, estorno.text
     assert fazenda.detalhe(lote["id"])["perda_por_mortes"] == "0.00"
+
+
+# Separar um animal do lote ------------------------------------------------------------
+
+
+def individualizar(fazenda: Fazenda, registro_id: int, animal_id: int, **dados: object):
+    corpo = {"identificacao": "Boi doente", "data_separacao": dia(1), **dados}
+    return fazenda.post(f"/records/{registro_id}/animals/{animal_id}/individualize", corpo)
+
+
+def test_individualizar_leva_o_custo_medio_e_cria_o_registro_individual(fazenda: Fazenda) -> None:
+    lote = fazenda.registro(quantidade=5, custo_aquisicao="1000")
+    animal = ids_dos_animais(fazenda, lote["id"])[0]
+
+    resposta = individualizar(fazenda, lote["id"], animal)
+
+    assert resposta.status_code == 201, resposta.text
+    novo = resposta.json()
+    assert novo["identificacao"] == "Boi doente"
+    assert novo["modo_registro"] == "individual"
+    assert novo["cabecas_total"] == 1
+    assert novo["custo_aquisicao"] == "200.00"
+    restante = fazenda.detalhe(lote["id"])
+    assert restante["saldo"] == 4
+    assert fazenda.detalhe(lote["id"])["animais"][0]["situacao"] == "separado"
+    movimentos = fazenda.get(f"/records/{lote['id']}/movements").json()
+    assert movimentos[0]["tipo"] == "individualizacao"
+    assert movimentos[0]["custo_transferido"] == "200.00"
+
+
+def test_individualizar_o_unico_animal_do_lote_e_recusado(fazenda: Fazenda) -> None:
+    lote = fazenda.registro(quantidade=2)
+    primeiro, segundo = ids_dos_animais(fazenda, lote["id"])
+    assert individualizar(fazenda, lote["id"], primeiro).status_code == 201
+
+    resposta = individualizar(fazenda, lote["id"], segundo, identificacao="Outro")
+
+    assert resposta.status_code == 409
+
+
+def test_individualizar_nome_repetido_e_recusado(fazenda: Fazenda) -> None:
+    lote = fazenda.registro(quantidade=3)
+    primeiro, segundo, _ = ids_dos_animais(fazenda, lote["id"])
+    assert individualizar(fazenda, lote["id"], primeiro).status_code == 201
+
+    resposta = individualizar(fazenda, lote["id"], segundo)
+
+    assert resposta.status_code == 409

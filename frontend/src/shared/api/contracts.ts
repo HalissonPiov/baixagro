@@ -80,7 +80,7 @@ export type StatusRegistro =
   | "vendido"
   | "encerrado";
 export type Sexo = "macho" | "femea";
-export type SituacaoAnimal = "em_estoque" | "vendido" | "baixado_morte" | "baixado_descarte";
+export type SituacaoAnimal = "em_estoque" | "vendido" | "baixado_morte" | "baixado_descarte" | "separado";
 
 export type RegistroApi = {
   id: number;
@@ -183,7 +183,11 @@ export type GtaApi = { nome: string; tipo: string };
 
 // Movimentações: entradas e baixas (RF07, RN03, RN34) -------------------------------------
 
-export type TipoMovimentacaoApi = "entrada" | "baixa_morte" | "baixa_descarte";
+export type TipoMovimentacaoApi =
+  | "entrada"
+  | "baixa_morte"
+  | "baixa_descarte"
+  | "individualizacao";
 
 export type MovimentacaoApi = {
   id: number;
@@ -194,12 +198,19 @@ export type MovimentacaoApi = {
   custo_aquisicao: string;
   /** Só na baixa por morte: o custo que ficou perdido. */
   custo_perdido: string;
+  /** Só na separação de um animal do lote: o custo que ele levou para o novo registro. */
+  custo_transferido: string;
   observacao: string | null;
   estornada_em: string | null;
   autor: string | null;
   /** Ordem no registro dos animais ligados (vazio na baixa estornada). */
   animais: number[];
   criado_em: string;
+};
+
+export type IndividualizarApi = {
+  identificacao: string;
+  data_separacao: string;
 };
 
 export type NovaEntradaApi = {

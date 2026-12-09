@@ -170,6 +170,7 @@ const situacaoDaApi: Record<LotAnimal["situation"], AnimalApi["situacao"]> = {
   Vendido: "vendido",
   "Baixado (morte)": "baixado_morte",
   "Baixado (descarte)": "baixado_descarte",
+    "Separado do lote": "separado",
 };
 
 /** Animais de demonstração do registro: só o Lote Safra 24 tem dados individuais. */
@@ -282,6 +283,7 @@ export function movimentacoesDemo(record: LivestockRecord): MovimentacaoApi[] {
     quantidade: baixa.heads,
     custo_aquisicao: "0.00",
     custo_perdido: baixa.type === "Morte" ? "150.00" : "0.00",
+    custo_transferido: "0.00",
     observacao: null,
     estornada_em: null,
     autor: "Ana Batista",
@@ -364,6 +366,9 @@ export function fakeHerdApi() {
     editarAnimal: vi.fn(async (propriedadeId: string, registroId: string) =>
       registroDemo(propriedadeId, registroId),
     ),
+    individualizarAnimal: vi.fn(async (propriedadeId: string) =>
+      registroDemo(propriedadeId, "novo-animal-separado"),
+    ),
     listarPesagens: vi.fn(
       async (): Promise<PesagemApi[]> => [
         { id: 1, data_pesagem: "2026-02-15", peso_kg: "418.00", observacao: "Pesagem após manejo." },
@@ -393,6 +398,7 @@ export function fakeHerdApi() {
         quantidade: dados.quantidade,
         custo_aquisicao: dados.custo_aquisicao,
         custo_perdido: "0.00",
+        custo_transferido: "0.00",
         observacao: dados.observacao,
         estornada_em: null,
         autor: "João Batista",
@@ -408,6 +414,7 @@ export function fakeHerdApi() {
         quantidade: dados.quantidade,
         custo_aquisicao: "0.00",
         custo_perdido: dados.tipo === "morte" ? "150.00" : "0.00",
+        custo_transferido: "0.00",
         observacao: dados.observacao,
         estornada_em: null,
         autor: "João Batista",

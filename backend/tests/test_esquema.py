@@ -55,7 +55,7 @@ def test_checks_tem_os_nomes_do_dbml(engine: Engine) -> None:
             )
         )
 
-    assert len(checks_banco) == 42
+    assert len(checks_banco) == 44
     assert checks_banco == checks_dbml
 
 

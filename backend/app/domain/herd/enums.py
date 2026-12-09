@@ -34,3 +34,5 @@ class TipoMovimentacao(StrEnum):
     ENTRADA = "entrada"
     BAIXA_MORTE = "baixa_morte"
     BAIXA_DESCARTE = "baixa_descarte"
+    INDIVIDUALIZACAO = "individualizacao"
+    """Um animal sai do lote e vira um registro individual, levando a sua parte do custo."""

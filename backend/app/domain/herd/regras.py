@@ -23,6 +23,7 @@ class SituacaoAnimal(StrEnum):
     VENDIDO = "vendido"
     BAIXADO_MORTE = "baixado_morte"
     BAIXADO_DESCARTE = "baixado_descarte"
+    SEPARADO = "separado"
 
 
 def status_do_registro(saldo: int, tem_venda: bool, situacao: SituacaoProducao) -> StatusRegistro:

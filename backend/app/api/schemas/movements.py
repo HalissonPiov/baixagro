@@ -35,6 +35,11 @@ class BaixaIn(BaseModel):
         )
 
 
+class IndividualizarIn(BaseModel):
+    identificacao: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+    data_separacao: date
+
+
 class MovimentacaoOut(BaseModel):
     id: int
     tipo: TipoMovimentacao
@@ -42,6 +47,9 @@ class MovimentacaoOut(BaseModel):
     quantidade: int
     custo_aquisicao: Decimal
     custo_perdido: Decimal = Field(description="Baixa por morte: custo que ficou perdido.")
+    custo_transferido: Decimal = Field(
+        description="Individualização: custo que o animal levou para o novo registro."
+    )
     observacao: str | None
     estornada_em: datetime | None
     autor: str | None
@@ -58,6 +66,7 @@ class MovimentacaoOut(BaseModel):
             quantidade=m.quantidade,
             custo_aquisicao=m.custo_aquisicao,
             custo_perdido=m.custo_perdido,
+            custo_transferido=m.custo_transferido,
             observacao=m.observacao,
             estornada_em=m.estornada_em,
             autor=item.autor,

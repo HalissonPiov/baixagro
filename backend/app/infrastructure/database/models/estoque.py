@@ -135,6 +135,11 @@ class MovimentacaoEstoque(Base):
         CheckConstraint(
             "tipo = 'baixa_morte' OR custo_perdido = 0", name=conv("ck_movimentacao_perda_so_morte")
         ),
+        CheckConstraint("custo_transferido >= 0", name=conv("ck_movimentacao_custo_transferido")),
+        CheckConstraint(
+            "tipo = 'individualizacao' OR custo_transferido = 0",
+            name=conv("ck_movimentacao_transferido_so_individualizacao"),
+        ),
     )
 
     id: Mapped[int] = pk_id()
@@ -146,6 +151,7 @@ class MovimentacaoEstoque(Base):
     quantidade: Mapped[int]
     custo_aquisicao: Mapped[Decimal] = mapped_column(server_default=text("0"))
     custo_perdido: Mapped[Decimal] = mapped_column(server_default=text("0"))
+    custo_transferido: Mapped[Decimal] = mapped_column(server_default=text("0"))
     observacao: Mapped[str | None] = mapped_column(String(200))
     estornada_em: Mapped[datetime | None]
     criado_por: Mapped[int | None] = mapped_column(ForeignKey("usuario.id"))

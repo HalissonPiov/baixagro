@@ -7,6 +7,7 @@ import {
   editarAnimaisEmMassa,
   editarAnimal,
   estornarMovimentacao,
+  individualizarAnimal,
   excluirPesagem,
   listarPesagens,
   listarMovimentacoes,
@@ -392,6 +393,28 @@ describe("Detalhe do lote: aba Animais (RN01, RN06)", () => {
     expect(vi.mocked(editarAnimal).mock.calls[0][3]).toMatchObject({ brinco: "999" });
   });
 
+  it("separar do lote cria o registro individual do animal escolhido", async () => {
+    const { user } = await abrir("lote-safra-24", "Lote Safra 24", "?aba=animais&animal=01");
+
+    const dialogo = within(await screen.findByRole("dialog", { name: "#01 · Estrela" }));
+    const brinco = dialogo.getByLabelText("Brinco (opcional)");
+    await user.clear(brinco);
+    await user.type(brinco, "777");
+    await user.click(dialogo.getByRole("button", { name: "Separar do lote" }));
+    const separar = within(await screen.findByRole("dialog", { name: "Separar do lote" }));
+    const nome = separar.getByLabelText("Nome do registro individual");
+    await user.clear(nome);
+    await user.type(nome, "Estrela doente");
+    await user.click(separar.getByRole("button", { name: "Separar do lote" }));
+
+    await waitFor(() => expect(individualizarAnimal).toHaveBeenCalled());
+    // Os dados digitados e ainda não salvos são gravados antes de separar.
+    expect(vi.mocked(editarAnimal).mock.calls[0][3]).toMatchObject({ brinco: "777" });
+    const chamada = vi.mocked(individualizarAnimal).mock.calls[0];
+    expect(chamada.slice(0, 2)).toEqual(["baixada", "lote-safra-24"]);
+    expect(chamada[3]).toMatchObject({ identificacao: "Estrela doente", data_separacao: hojeIso() });
+  });
+
   it("animal vendido abre somente leitura", async () => {
     await abrir("lote-safra-24", "Lote Safra 24", "?aba=animais&animal=32");
 
@@ -531,6 +554,7 @@ describe("Detalhe do lote: movimentações e histórico (A4: RF07)", () => {
       quantidade: 5,
       custo_aquisicao: "0.00",
       custo_perdido: "0.00",
+      custo_transferido: "0.00",
       observacao: null,
       estornada_em: null,
       autor: "João Batista",

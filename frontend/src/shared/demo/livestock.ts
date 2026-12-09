@@ -1,6 +1,6 @@
 import { herd } from '@/shared/demo/data'
 
-export type AnimalSituation = 'Em estoque' | 'Vendido' | 'Baixado (morte)' | 'Baixado (descarte)'
+export type AnimalSituation = 'Em estoque' | 'Vendido' | 'Baixado (morte)' | 'Baixado (descarte)' | 'Separado do lote'
 
 export type LotAnimal = {
   id: number

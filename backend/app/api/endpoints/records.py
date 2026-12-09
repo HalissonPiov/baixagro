@@ -7,6 +7,7 @@ from fastapi import APIRouter, Path, Query, Response, status
 
 from app.api.deps import CurrentMembership, DbSession
 from app.api.erros import executar
+from app.api.schemas.movements import IndividualizarIn
 from app.api.schemas.records import (
     AnimaisEmMassaIn,
     AnimalIn,
@@ -37,6 +38,7 @@ from app.application.herd.casos_de_uso import (
     listar_registros,
     obter_registro,
 )
+from app.application.herd.individualizacao import DadosDaIndividualizacao, individualizar_animal
 from app.application.herd.pesagens import (
     DadosDaPesagem,
     excluir_pesagem,
@@ -195,6 +197,37 @@ def update_animal(
     return RegistroDetalheOut.com_animais(
         executar(
             lambda: editar_animal(db, membro.propriedade.id, record_id, animal_id, novos, hoje())
+        ),
+        _cotacao(db, membro),
+    )
+
+
+@router.post(
+    "/{record_id}/animals/{animal_id}/individualize",
+    status_code=status.HTTP_201_CREATED,
+    summary="Separa um animal do lote: vira um registro individual, com a sua parte do custo",
+)
+def individualize_animal(
+    record_id: RegistroId,
+    animal_id: Annotated[int, Path(gt=0)],
+    dados: IndividualizarIn,
+    membro: CurrentMembership,
+    db: DbSession,
+) -> RegistroDetalheOut:
+    nova = DadosDaIndividualizacao(
+        identificacao=dados.identificacao, data_separacao=dados.data_separacao
+    )
+    return RegistroDetalheOut.com_animais(
+        executar(
+            lambda: individualizar_animal(
+                db,
+                membro.propriedade.id,
+                record_id,
+                animal_id,
+                membro.vinculo.usuario_id,
+                nova,
+                hoje(),
+            )
         ),
         _cotacao(db, membro),
     )

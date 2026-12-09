@@ -753,3 +753,28 @@
 .movements-tab .full-panel {
   margin-top: 16px;
 }
+
+/* Detalhe do animal: separar do lote. */
+.separate-animal {
+  align-items: center;
+  background: var(--cream);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+}
+.separate-animal span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.separate-animal strong {
+  font-size: var(--text-md);
+}
+.separate-animal small {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}

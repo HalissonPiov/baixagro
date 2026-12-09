@@ -344,3 +344,23 @@ button.sale-margin-row {
 .donut-amount {
   white-space: nowrap;
 }
+
+/* Rendimento de carcaça: padrão da propriedade com botão para alterar. */
+.yield-field__row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 52px;
+}
+.yield-field__row strong {
+  font-size: var(--text-md);
+}
+.yield-field__row small {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.yield-field__row .button {
+  margin-left: auto;
+  min-height: 44px;
+}

@@ -56,6 +56,7 @@ import {
   removerGtaDaVenda,
   simularVenda,
 } from '@/features/sales/api'
+import { YieldField } from '@/features/sales/components/YieldField'
 import { SavedQuotePicker } from '@/features/sales/components/SavedQuotePicker'
 import { cotacaoDeReferencia, listarCotacoes } from '@/features/market/api'
 import {
@@ -1415,22 +1416,16 @@ function RegisterSale({
                       onChange={(e) => touch(setLiveWeight)(Number(e.target.value))}
                       suffix={<span className="field-suffix">kg</span>}
                     />
-                    <Field
-                      label="Rendimento de carcaça"
-                      type="number"
-                      inputMode="decimal"
-                      min="1"
-                      max="100"
+                    <YieldField
                       value={yieldRate}
+                      defaultValue={yieldOf(slug)}
                       error={yieldError}
-                      onChange={(e) => touch(setYieldRate)(Number(e.target.value))}
-                      suffix={<span className="field-suffix">%</span>}
+                      onChange={touch(setYieldRate)}
                     />
                   </div>
                   <p className="live-equation" aria-live="polite">
                     {decimal(liveWeight, 0)} kg × {decimal(yieldRate, 0)}% ÷ 15 ={' '}
                     <strong>{decimal(result.arrobas)} @</strong>
-                    <small>Rendimento padrão da propriedade: {decimal(yieldOf(slug), 0)}%</small>
                   </p>
                 </>
               ) : (
@@ -1899,14 +1894,12 @@ function Simulator({
               onChange={(e) => setWeight(Number(e.target.value))}
               suffix={<span className="field-suffix">kg</span>}
             />
-            <Field
+            <YieldField
               label="Rendimento"
-              type="number"
-              inputMode="decimal"
               value={yieldRate}
+              defaultValue={Number(record?.rendimento_pct ?? DEFAULT_YIELD)}
               error={yieldError}
-              onChange={(e) => setYieldRate(Number(e.target.value))}
-              suffix={<span className="field-suffix">%</span>}
+              onChange={setYieldRate}
             />
             <Field
               label="Data prevista da venda"

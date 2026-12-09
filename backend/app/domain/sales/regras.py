@@ -4,7 +4,7 @@ RN17 a RN25 e ADR 0004. Funções puras, em Decimal, com arredondamento comercia
 """
 
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from enum import IntEnum
@@ -43,6 +43,8 @@ class Evento:
     cabecas: int = 0
     morte: bool = False
     """Só para baixa: por morte, o custo das cabeças que saíram vira perda."""
+    transferencia: bool = False
+    """Só para baixa: o animal vira um registro individual e leva o custo médio das cabeças."""
 
 
 class SaldoInsuficiente(ValueError):
@@ -62,6 +64,8 @@ class Percurso:
     """Cabeças no saldo depois de todos os eventos."""
     perdas: dict[int, Decimal]
     """Custo perdido em cada baixa por morte (custo médio por cabeça × cabeças que morreram)."""
+    transferidos: dict[int, Decimal] = field(default_factory=dict)
+    """Custo que saiu do registro em cada individualização (custo médio × cabeças)."""
 
 
 def percorrer(cabecas_iniciais: int, eventos: Iterable[Evento]) -> Percurso:
@@ -71,6 +75,7 @@ def percorrer(cabecas_iniciais: int, eventos: Iterable[Evento]) -> Percurso:
     alocados: dict[int, Decimal] = {}
     saldos: dict[int, int] = {}
     perdas: dict[int, Decimal] = {}
+    transferidos: dict[int, Decimal] = {}
     for evento in sorted(eventos, key=lambda e: (e.data, e.tipo, e.id)):
         if evento.tipo is Tipo.CUSTO:
             custo_livre += evento.valor
@@ -85,6 +90,13 @@ def percorrer(cabecas_iniciais: int, eventos: Iterable[Evento]) -> Percurso:
                 perdas[evento.id] = (
                     _centavos(custo_livre * evento.cabecas / cabecas) if cabecas else Decimal(0)
                 )
+            if evento.transferencia:
+                # O custo vai junto com o animal (diferente da morte, em que fica com quem resta).
+                levado = (
+                    _centavos(custo_livre * evento.cabecas / cabecas) if cabecas else Decimal(0)
+                )
+                transferidos[evento.id] = levado
+                custo_livre -= levado
             cabecas -= evento.cabecas
         else:
             if evento.cabecas > cabecas or cabecas <= 0:
@@ -97,7 +109,7 @@ def percorrer(cabecas_iniciais: int, eventos: Iterable[Evento]) -> Percurso:
             custo_livre -= alocado
             cabecas -= evento.cabecas
             saldos[evento.id] = cabecas
-    return Percurso(alocados, saldos, custo_livre, cabecas, perdas)
+    return Percurso(alocados, saldos, custo_livre, cabecas, perdas, transferidos)
 
 
 def alocar_custos(cabecas_iniciais: int, eventos: Iterable[Evento]) -> dict[int, Decimal]:

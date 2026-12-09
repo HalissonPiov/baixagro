@@ -22,6 +22,7 @@ import {
   animalHasData as camposTemDados,
   emptyAnimal,
 } from '@/features/herd/components/AnimalFieldsForm'
+import AcquisitionCostField from '@/features/herd/components/AcquisitionCostField'
 import PastureSheet from '@/features/herd/components/PastureSheet'
 import {
   editarAnimal,
@@ -331,6 +332,7 @@ function EntryModal({
   const [date, setDate] = useState(today)
   const [quantity, setQuantity] = useState('5')
   const [cost, setCost] = useState('')
+  const [costBlocked, setCostBlocked] = useState(false)
   const [note, setNote] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -401,7 +403,7 @@ function EntryModal({
         onSubmit={async (event) => {
           event.preventDefault()
           setSubmitted(true)
-          if (!(Number.isInteger(heads) && heads >= 1) || !date || date > today || costError || rowsInvalid) return
+          if (!(Number.isInteger(heads) && heads >= 1) || !date || date > today || costError || costBlocked || rowsInvalid) return
           setSaving(true)
           setServerError(null)
           try {
@@ -439,14 +441,11 @@ function EntryModal({
             suffix={<span className="field-suffix">cabeças</span>}
           />
         </div>
-        <Field
-          label="Custo de aquisição (opcional)"
-          inputMode="decimal"
+        <AcquisitionCostField
           value={cost}
-          placeholder="0,00"
-          onChange={(e) => setCost(e.target.value)}
+          onChange={setCost}
+          onInvalidChange={setCostBlocked}
           error={costError}
-          suffix={<span className="field-suffix">R$</span>}
         />
         <div className="role-choices data-mode-choices" role="radiogroup" aria-label="Como preencher os dados dos animais">
           <button type="button" role="radio" aria-checked={!perAnimal} className={!perAnimal ? 'active' : ''} onClick={() => setPerAnimal(false)}>

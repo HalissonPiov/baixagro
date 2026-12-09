@@ -86,6 +86,20 @@ export function montarEventos(registro: RegistroDetalhe, dados: Dados): HistoryE
       })
       continue
     }
+    if (mov.tipo === 'individualizacao') {
+      add({
+        id: `mov-${mov.id}`,
+        type: 'Baixas',
+        iso: mov.data_movimentacao,
+        title: 'Animal separado do lote',
+        text:
+          (Number(mov.custo_transferido) > 0
+            ? `Levou ${money(Number(mov.custo_transferido))} de custo para o registro individual`
+            : 'Virou um registro individual') + autor,
+        icon: ArrowDownLeft,
+      })
+      continue
+    }
     const motivo = mov.tipo === 'baixa_morte' ? 'morte' : 'descarte'
     add({
       id: `mov-${mov.id}`,

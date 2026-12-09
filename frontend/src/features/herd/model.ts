@@ -30,6 +30,7 @@ export const rotuloSituacao: Record<SituacaoAnimal, AnimalSituation> = {
   vendido: 'Vendido',
   baixado_morte: 'Baixado (morte)',
   baixado_descarte: 'Baixado (descarte)',
+  separado: 'Separado do lote',
 }
 
 /** Data local de hoje em ISO (a data de formação não pode ser futura). */

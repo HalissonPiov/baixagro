@@ -43,6 +43,7 @@ import {
   type RegistroDetalhe,
 } from '@/features/herd/api'
 import { GtaField, salvarArquivo } from '@/shared/ui/GtaField'
+import AcquisitionCostField from '@/features/herd/components/AcquisitionCostField'
 import BirthDateField from '@/features/herd/components/BirthDateField'
 import {
   type AnimalFields,
@@ -215,6 +216,7 @@ function RecordForm({ record }: { record?: RegistroDetalhe }) {
   const [acquisition, setAcquisition] = useState(
     record && Number(record.custo_aquisicao) > 0 ? decimalParaCampo(record.custo_aquisicao) : '',
   )
+  const [acquisitionBlocked, setAcquisitionBlocked] = useState(false)
   const [weight, setWeight] = useState('')
   const [animal, setAnimal] = useState<AnimalFields>(emptyAnimal)
   const [notes, setNotes] = useState('')
@@ -305,6 +307,7 @@ function RecordForm({ record }: { record?: RegistroDetalhe }) {
     futureDate ||
     !formationDate ||
     Boolean(acquisitionError) ||
+    (origin === 'aquisicao' && acquisitionBlocked) ||
     (!editing && Boolean(weightError)) ||
     (!editing && mode === 'individual' && (Boolean(birthError) || Boolean(tagError))) ||
     rowsInvalid
@@ -646,19 +649,16 @@ function RecordForm({ record }: { record?: RegistroDetalhe }) {
                     </div>
                     {origin === 'aquisicao' && (
                       <>
-                        <Field
-                          label="Custo de aquisição (opcional)"
-                          inputMode="decimal"
+                        <AcquisitionCostField
                           value={acquisition}
-                          placeholder="0,00"
-                          onChange={(event) => {
+                          onChange={(total) => {
                             clearServerError('custo_aquisicao')
-                            setAcquisition(event.target.value)
+                            setAcquisition(total)
                           }}
+                          onInvalidChange={setAcquisitionBlocked}
                           error={acquisitionError}
-                          suffix={<span className="field-suffix">R$</span>}
+                          help={`Entra no custo do ${noun}.`}
                         />
-                        <p className="field-help">Entra no custo do {noun}.</p>
                       </>
                     )}
                     {!editing && mode === 'lot' && (

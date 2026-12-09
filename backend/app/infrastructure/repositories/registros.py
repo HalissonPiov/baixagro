@@ -337,6 +337,10 @@ class RegistroRepository:
                 MovimentacaoEstoque.tipo == TipoMovimentacao.BAIXA_DESCARTE.value,
                 literal(SituacaoAnimal.BAIXADO_DESCARTE.value),
             ),
+            (
+                MovimentacaoEstoque.tipo == TipoMovimentacao.INDIVIDUALIZACAO.value,
+                literal(SituacaoAnimal.SEPARADO.value),
+            ),
             else_=literal(SituacaoAnimal.EM_ESTOQUE.value),
         )
         linhas = self.session.execute(

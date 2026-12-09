@@ -84,6 +84,13 @@ def recalcular_custo_alocado(session: Session, registro_id: int) -> None:
     ):
         # A baixa estornada não fica no percurso: sua perda volta a zero.
         mov.custo_perdido = percurso.perdas.get(mov.id, Decimal(0))
+    for mov in session.scalars(
+        select(MovimentacaoEstoque).where(
+            MovimentacaoEstoque.registro_estoque_id == registro_id,
+            MovimentacaoEstoque.tipo == TipoMovimentacao.INDIVIDUALIZACAO,
+        )
+    ):
+        mov.custo_transferido = percurso.transferidos.get(mov.id, Decimal(0))
     session.flush()
 
 

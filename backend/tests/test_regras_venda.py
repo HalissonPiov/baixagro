@@ -13,6 +13,7 @@ from app.domain.sales.regras import (
     arrobas_do_peso_vivo,
     custo_alocado_simulado,
     indicadores_do_saldo,
+    percorrer,
     resultado_da_venda,
 )
 
@@ -205,3 +206,17 @@ def test_simulacao_acima_do_saldo() -> None:
     with pytest.raises(SaldoInsuficiente) as erro:
         custo_alocado_simulado(10, eventos, D(0), 8)
     assert erro.value.cabecas == 7
+
+
+def test_individualizacao_leva_o_custo_medio_e_deixa_o_resto() -> None:
+    eventos = [
+        custo("1000"),
+        Evento(data=DIA, tipo=Tipo.BAIXA, id=7, cabecas=1, transferencia=True),
+        venda(1, 4),
+    ]
+
+    percurso = percorrer(5, eventos)
+
+    assert percurso.transferidos == {7: D("200.00")}
+    assert percurso.alocados == {1: D("800.00")}
+    assert percurso.cabecas == 0

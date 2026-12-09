@@ -53,3 +53,14 @@
   display: block;
   white-space: normal;
 }
+
+/* Etapas do cadastro e custo de aquisição: textos no tamanho padrão de cada função. */
+.stepper span {
+  font-size: var(--text-sm);
+}
+.acquisition-mode button {
+  font-size: var(--text-md);
+}
+.acquisition-total {
+  font-size: var(--text-md);
+}

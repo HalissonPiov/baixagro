@@ -3,7 +3,7 @@
  *
  * Parâmetros de URL (todos opcionais, abrem direto por link):
  *   ?buscaAnimal=   busca por nome ou brinco
- *   ?situacao=      Em estoque | Vendido | Baixado (morte) | Baixado (descarte)
+ *   ?situacao=      Em estoque | Vendido | Baixado (morte) | Baixado (descarte) | Separado do lote
  *   ?pastoAnimal=   nome do pasto
  *   ?raca=          raça
  *   ?dados=         Com dados | Sem dados
@@ -12,9 +12,11 @@
  * a edição em massa, o pasto e as pesagens de cada animal gravam pela API (RF06 e RF08).
  */
 import BirthDateField from '@/features/herd/components/BirthDateField'
+import SeparateAnimalModal from '@/features/herd/components/SeparateAnimalModal'
+import { useActiveProperty } from '@/shared/routing/navigation'
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router'
-import { Beef, Check, ChevronDown, Edit3, Plus, Scale, Search, Trash2, TrendingUp, X } from 'lucide-react'
+import { useNavigate, useSearchParams } from 'react-router'
+import { Beef, Check, ChevronDown, Edit3, Plus, Scale, Search, Split, Trash2, TrendingUp, X } from 'lucide-react'
 import { decimal, salesForRecord, type LivestockRecord } from '@/shared/demo/data'
 import { hojeIso } from '@/features/herd/model'
 import { safraAnimals, type LotAnimal } from '@/shared/demo/livestock'
@@ -123,6 +125,8 @@ export default function LotAnimals({
   const editOn = recursoLigado('edicaoDosAnimais')
   const pasturesOn = recursoLigado('pastos')
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
+  const { base } = useActiveProperty()
   const [selected, setSelected] = useState<number[]>([])
   const [bulkOpen, setBulkOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
@@ -215,7 +219,7 @@ export default function LotAnimals({
         <AnimalFilter
           label="Situação"
           value={situation}
-          options={['Em estoque', 'Vendido', 'Baixado (morte)', 'Baixado (descarte)']}
+          options={['Em estoque', 'Vendido', 'Baixado (morte)', 'Baixado (descarte)', 'Separado do lote']}
           onChange={(value) => update('situacao', value)}
         />
         {pasturesOn && (
@@ -389,6 +393,8 @@ export default function LotAnimals({
           recordSlug={record.slug}
           propertyId={propertyId}
           pastos={pastos}
+          canSeparate={record.kind === 'Lote' && record.balance >= 2}
+          onSeparated={(novo) => navigate(`${base}/rebanho/${novo.id}`)}
           onClose={() => update('animal', '')}
           onWeighed={onChange}
           onSaved={(registro, message) => {
@@ -593,6 +599,8 @@ function AnimalDetail({
   recordSlug,
   propertyId,
   pastos,
+  canSeparate,
+  onSeparated,
   onClose,
   onSaved,
   onWeighed,
@@ -605,6 +613,10 @@ function AnimalDetail({
   recordSlug: string
   propertyId: string
   pastos: PastoApi[]
+  /** Lote com pelo menos dois animais em estoque: o animal pode virar um registro individual. */
+  canSeparate: boolean
+  /** O animal foi separado: recebe o novo registro individual. */
+  onSeparated: (registro: RegistroDetalhe) => void
   onClose: () => void
   onSaved: (registro: RegistroDetalhe, message: string) => void
   /** Pesagem gravada ou excluída: o registro volta com o peso atual e as arrobas do saldo. */
@@ -632,7 +644,22 @@ function AnimalDetail({
   const [weighingError, setWeighingError] = useState<string | null>(null)
   const [reload, setReload] = useState(0)
   const [weightOpen, setWeightOpen] = useState(false)
+  const [separateOpen, setSeparateOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+
+  /** Os dados que estão no formulário agora, salvos ou não. */
+  const editPayload = () => ({
+    nome: name.trim(),
+    brinco: tag.trim(),
+    sexo: sex ? rotuloParaSexo[sex] : null,
+    raca: breed,
+    cor: color.trim(),
+    data_nascimento: birthDate || null,
+    nascimento_estimado: Boolean(birthDate) && approximate,
+    peso_inicial_kg: animal.initialWeight === null ? null : String(animal.initialWeight),
+    pasto_id: pastos.find((item) => item.nome === pasture)?.id ?? null,
+    observacao: note.trim(),
+  })
 
   const normalized = normalizeTag(tag)
   const sameTag = normalized
@@ -685,18 +712,7 @@ function AnimalDetail({
             setSaving(true)
             setServerError(null)
             try {
-              const registro = await editarAnimal(propertyId, recordSlug, animal.id, {
-                nome: name.trim(),
-                brinco: tag.trim(),
-                sexo: sex ? rotuloParaSexo[sex] : null,
-                raca: breed,
-                cor: color.trim(),
-                data_nascimento: birthDate || null,
-                nascimento_estimado: Boolean(birthDate) && approximate,
-                peso_inicial_kg: animal.initialWeight === null ? null : String(animal.initialWeight),
-                pasto_id: pastos.find((item) => item.nome === pasture)?.id ?? null,
-                observacao: note.trim(),
-              })
+              const registro = await editarAnimal(propertyId, recordSlug, animal.id, editPayload())
               onSaved(registro, 'Dados do animal salvos.')
             } catch (erro) {
               setServerError({
@@ -720,7 +736,9 @@ function AnimalDetail({
                   {sale ??
                     (animal.situation === 'Em estoque'
                       ? 'Lote vendido: os dados estão travados.'
-                      : `${animal.situation}. O custo deste animal ficou com os que permaneceram no lote.`)}
+                      : animal.situation === 'Separado do lote'
+                        ? 'Este animal virou um registro individual, com a parte dele do custo.'
+                        : `${animal.situation}. O custo deste animal ficou com os que permaneceram no lote.`)}
                 </small>
               </span>
             </div>
@@ -881,6 +899,22 @@ function AnimalDetail({
               {serverError.message}
             </p>
           )}
+          {!readonly && canSeparate && (
+            <div className="separate-animal">
+              <span>
+                <strong>Animal doente ou com gastos só dele?</strong>
+                <small>Separe do lote para acompanhar o custo e a venda dele à parte.</small>
+              </span>
+              <Button
+                type="button"
+                variant="secondary"
+                icon={<Split aria-hidden="true" />}
+                onClick={() => setSeparateOpen(true)}
+              >
+                Separar do lote
+              </Button>
+            </div>
+          )}
           <div className="modal__actions">
             <Button type="button" variant="ghost" onClick={onClose}>
               {readonly ? 'Fechar' : 'Cancelar'}
@@ -893,6 +927,20 @@ function AnimalDetail({
           </div>
         </form>
       </Modal>
+      <SeparateAnimalModal
+        open={separateOpen}
+        onClose={() => setSeparateOpen(false)}
+        propertyId={propertyId}
+        recordSlug={recordSlug}
+        animalId={animal.id}
+        // O que foi digitado e ainda não salvo vai junto: o novo registro nasce com esses dados.
+        beforeSeparate={async () => {
+          if (tagError || birthError) throw new Error('Corrija os dados do animal antes de separar.')
+          await editarAnimal(propertyId, recordSlug, animal.id, editPayload())
+        }}
+        suggestedName={animal.name || (animal.tag ? `Brinco ${animal.tag}` : `Animal ${animal.order}`)}
+        onSeparated={onSeparated}
+      />
       <WeighingModal
         open={weightOpen}
         onClose={() => setWeightOpen(false)}

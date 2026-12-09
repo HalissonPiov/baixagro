@@ -200,6 +200,8 @@ def estornar_baixa(
     movimentacao = achada.movimentacao
     if movimentacao.tipo is TipoMovimentacao.ENTRADA:
         raise Conflito(None, "Entradas não podem ser estornadas.")
+    if movimentacao.tipo is TipoMovimentacao.INDIVIDUALIZACAO:
+        raise Conflito(None, "Um animal separado do lote não volta para ele.")
     if movimentacao.estornada_em is not None:
         raise Conflito(None, "Esta baixa já foi estornada.")
     for animal in repositorio.animais_da_baixa(movimentacao.id):

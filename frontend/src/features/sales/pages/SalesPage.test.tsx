@@ -250,6 +250,10 @@ describe("Vendas · registrar venda (RF20, RF21, RN32)", () => {
     const { painel, user } = await abrirRegistro("&lote=lote-bezerros-sul&passo=2");
 
     expect(listarCotacoes).toHaveBeenCalledWith("baixada");
+    // Começa no padrão da propriedade, sem campo; "Alterar" abre o campo para digitar.
+    expect(painel.queryByLabelText("Rendimento de carcaça")).not.toBeInTheDocument();
+    expect(painel.getByText("padrão da propriedade")).toBeInTheDocument();
+    await user.click(painel.getByRole("button", { name: /alterar rendimento de carcaça/i }));
     expect(painel.getByLabelText("Rendimento de carcaça")).toHaveValue(50);
     expect(painel.getByLabelText("Preço por arroba")).toHaveValue(318);
     expect(painel.getByText(/cotação usada:/i)).toHaveTextContent(

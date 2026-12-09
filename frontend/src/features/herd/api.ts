@@ -4,6 +4,7 @@ import type {
   DadosDoAnimalEditadoApi,
   DadosDoRegistroApi,
   GtaApi,
+  IndividualizarApi,
   MovimentacaoApi,
   NovaBaixaApi,
   NovaPesagemApi,
@@ -120,6 +121,21 @@ export async function editarAnimaisEmMassa(
       method: "PATCH",
       body: dados,
     }),
+  );
+}
+
+/** Separa o animal do lote: devolve o novo registro individual, com a parte do custo dele. */
+export async function individualizarAnimal(
+  propriedadeId: string,
+  registroId: string,
+  animalId: number,
+  dados: IndividualizarApi,
+): Promise<RegistroDetalhe> {
+  return doApi(
+    await apiClient<RegistroDetalheApi>(
+      `${caminho(propriedadeId, registroId)}/animals/${animalId}/individualize`,
+      { method: "POST", body: dados },
+    ),
   );
 }
 

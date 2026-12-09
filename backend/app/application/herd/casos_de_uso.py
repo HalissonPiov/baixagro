@@ -77,10 +77,17 @@ class RegistroComAnimais:
     custos_por_categoria: list[CustoPorCategoria]
 
 
-def _validar_dados(dados: NovoRegistro | DadosDoRegistro, hoje: date) -> None:
+def _validar_dados(
+    dados: NovoRegistro | DadosDoRegistro, hoje: date, custo_atual: Decimal = Decimal(0)
+) -> None:
     if dados.data_formacao > hoje:
         raise DadosInvalidos("data_formacao", "A data de formação não pode ser futura.")
-    if dados.origem is OrigemRegistro.NASCIMENTO and dados.custo_aquisicao > 0:
+    # O animal separado de um lote nascido na fazenda leva custo; manter esse valor é permitido.
+    if (
+        dados.origem is OrigemRegistro.NASCIMENTO
+        and dados.custo_aquisicao > 0
+        and dados.custo_aquisicao != custo_atual
+    ):
         raise DadosInvalidos(
             "custo_aquisicao", "Animais nascidos na propriedade não têm custo de aquisição."
         )
@@ -224,7 +231,7 @@ def editar_registro(
     repositorio = RegistroRepository(session)
     resumo = _obter(repositorio, propriedade_id, registro_id)
     _editavel(resumo)
-    _validar_dados(dados, hoje)
+    _validar_dados(dados, hoje, resumo.registro.custo_aquisicao)
     _identificacao_livre(repositorio, propriedade_id, dados.identificacao, registro_id)
     registro = resumo.registro
     primeira_venda = min(
