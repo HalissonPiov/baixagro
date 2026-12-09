@@ -11,6 +11,7 @@ import './styles/vendas.css'
 import './styles/propriedade.css'
 import './styles/situacao.css'
 import './styles/listas.css'
+import './styles/formularios.css'
 import './styles/resumo.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

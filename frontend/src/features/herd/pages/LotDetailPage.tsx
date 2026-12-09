@@ -585,7 +585,7 @@ function Overview({
       <section className="detail-panel">
         <div className="detail-panel__heading">
           <div>
-            <span className="eyebrow">DESDE {record.formationDate}</span>
+            <span className="eyebrow">Desde {record.formationDate}</span>
             <h2>Resumo do {individual ? 'animal' : 'lote'}</h2>
           </div>
         </div>
@@ -704,7 +704,7 @@ function Overview({
       <section className="detail-panel">
         <div className="detail-panel__heading">
           <div>
-            <span className="eyebrow">CUSTOS POR CATEGORIA</span>
+            <span className="eyebrow">Custos por categoria</span>
             <h2>{money(record.accumulatedCost)}</h2>
           </div>
           <button type="button" className="text-link" onClick={() => onTab('custos')}>
@@ -735,7 +735,7 @@ function Overview({
         <section className="detail-panel detail-panel--wide">
           <div className="detail-panel__heading">
             <div>
-              <span className="eyebrow">ATIVIDADE RECENTE</span>
+              <span className="eyebrow">Atividade recente</span>
               <h2>Últimos acontecimentos</h2>
             </div>
             <button type="button" className="text-link" onClick={() => onTab('movimentacoes')}>
@@ -807,7 +807,7 @@ function Costs({ record, onAll }: { record: LivestockRecord; onAll: () => void }
     <section className="detail-panel full-panel">
       <div className="detail-panel__heading">
         <div>
-          <span className="eyebrow">CUSTO ACUMULADO</span>
+          <span className="eyebrow">Custo acumulado</span>
           <h2>{money(record.accumulatedCost)}</h2>
           <p>
             {record.acquisitionCost
@@ -926,14 +926,14 @@ function LotPanel({
   return (
     <div className="lot-panel-grid">
       <section className="detail-panel panel-highlight">
-        <span className="eyebrow">CUSTO ACUMULADO</span>
+        <span className="eyebrow">Custo acumulado</span>
         <strong>
           <i>R$</i> {decimal(record.accumulatedCost)}
         </strong>
         <p>Aquisição + custos confirmados</p>
       </section>
       <section className="detail-panel">
-        <span className="eyebrow">CUSTO ALOCADO ÀS VENDAS</span>
+        <span className="eyebrow">Custo alocado às vendas</span>
         <strong>
           <i>R$</i> {decimal(record.allocatedCost)}
         </strong>
@@ -941,7 +941,7 @@ function LotPanel({
       </section>
       {(record.deathLoss ?? 0) > 0 && (
         <section className="detail-panel">
-          <span className="eyebrow">PERDA POR MORTES</span>
+          <span className="eyebrow">Perda por mortes</span>
           <strong className="loss-value">
             <i>R$</i> {decimal(record.deathLoss ?? 0)}
           </strong>
@@ -949,7 +949,7 @@ function LotPanel({
         </section>
       )}
       <section className="detail-panel">
-        <span className="eyebrow">CUSTO DO SALDO</span>
+        <span className="eyebrow">Custo do saldo</span>
         <strong>
           <i>R$</i> {decimal(record.balanceCost)}
         </strong>
@@ -960,7 +960,7 @@ function LotPanel({
         </p>
       </section>
       <section className="detail-panel">
-        <span className="eyebrow">CUSTO POR @ DO SALDO</span>
+        <span className="eyebrow">Custo por arroba do saldo</span>
         <strong>
           {record.costPerArroba !== null ? (
             <>
@@ -979,7 +979,7 @@ function LotPanel({
         </p>
       </section>
       <section className={`detail-panel panel-highlight ${margin !== null && margin < 0 ? 'rb-negative' : ''}`}>
-        <span className="eyebrow">MARGEM LÍQUIDA</span>
+        <span className="eyebrow">Margem líquida</span>
         <strong className={margin !== null && margin > 0 ? 'positive' : ''}>
           {margin === null ? (
             '—'
@@ -997,7 +997,7 @@ function LotPanel({
         {record.breakEven !== null ? (
           <>
             <div>
-              <span className="eyebrow">PONTO DE EQUILÍBRIO DO SALDO</span>
+              <span className="eyebrow">Ponto de equilíbrio do saldo</span>
               <h2>Você precisa receber pelo menos</h2>
               <strong>
                 <i>R$</i> {decimal(record.breakEven)} <small>/ @</small>
@@ -1019,7 +1019,7 @@ function LotPanel({
           </>
         ) : (
           <div>
-            <span className="eyebrow">PONTO DE EQUILÍBRIO</span>
+            <span className="eyebrow">Ponto de equilíbrio</span>
             <h2>Sem animais no saldo</h2>
             <p>
               {record.hasSale
@@ -1099,7 +1099,7 @@ function Sales({
           <section className="detail-panel" key={sale.id}>
             <div className="detail-panel__heading">
               <div>
-                <span className="eyebrow">VENDA EM {sale.date}</span>
+                <span className="eyebrow">Venda em {sale.date}</span>
                 <h2>
                   {sale.heads} {sale.heads === 1 ? 'animal vendido' : 'animais vendidos'} ·{' '}
                   {sale.buyer}
@@ -1180,7 +1180,7 @@ function Sales({
       {offersOn && canSell && vsBreakEven !== null && (
         <section className="lot-offer-block">
           <div>
-            <span className="eyebrow">OFERTA DE COMPRADOR · {lotOffer.date}</span>
+            <span className="eyebrow">Oferta de comprador · {lotOffer.date}</span>
             <h2>
               {lotOffer.buyer} · {money(lotOffer.price)} / @
             </h2>

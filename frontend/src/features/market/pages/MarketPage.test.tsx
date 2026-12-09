@@ -286,7 +286,7 @@ describe("Mercado · mapa ilustrativo", () => {
     expect(
       screen.getByRole("img", { name: "Mapa do Brasil com cotações ilustrativas por praça" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("IMPLEMENTAÇÃO FUTURA · DADOS ILUSTRATIVOS")).toBeInTheDocument();
+    expect(screen.getByText("Implementação futura · dados ilustrativos")).toBeInTheDocument();
     expect(screen.getByText("Implementação futura")).toBeInTheDocument();
     // As cotações registradas vêm antes do mapa ilustrativo.
     const registradas = screen.getByRole("heading", { name: "Cotações registradas" });

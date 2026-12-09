@@ -423,9 +423,8 @@ export default function MarketPage() {
       <div className="market-page">
         <header className="section-heading market-heading">
           <div>
-            <span className="eyebrow">REFERÊNCIA DE MERCADO</span>
             <h1>Cotações da arroba</h1>
-            <p>Referências registradas e dados ilustrativos para apoiar suas decisões.</p>
+            <p>Registre o preço da arroba para saber se vender hoje cobre o custo dos lotes.</p>
           </div>
           <Button variant="secondary" icon={<Plus aria-hidden="true" />} onClick={() => openForm()}>
             Registrar cotação
@@ -434,10 +433,10 @@ export default function MarketPage() {
         <div className="market-disclaimer">
           <TrendingUp aria-hidden="true" />
           <span>
-            <strong>Integração automática com o CEPEA é uma implementação futura</strong>
+            <strong>A cotação ainda não chega sozinha</strong>
             <small>
-              O mapa de praças, no fim da página, é só uma prévia com dados ilustrativos. Para as contas, vale a
-              cotação que você registrar.
+              Por enquanto, as contas usam a cotação que você registra. O mapa no fim da página é só um
+              exemplo, com valores que não são reais.
             </small>
           </span>
         </div>
@@ -448,9 +447,8 @@ export default function MarketPage() {
         <section className="manual-history" aria-labelledby="registered-quotes-title">
           <div className="finance-panel__heading">
             <div>
-              <span className="eyebrow">SUAS REFERÊNCIAS</span>
               <h2 id="registered-quotes-title">Cotações registradas</h2>
-              <p>Valores inseridos manualmente não alteram a referência ilustrativa do mapa.</p>
+              <p>A mais recente da sua praça é usada nas contas dos lotes.</p>
             </div>
             <div
               className="quote-period"
@@ -554,7 +552,7 @@ export default function MarketPage() {
             <section className="map-panel">
               <div className="map-toolbar">
                 <div>
-                  <span className="eyebrow">IMPLEMENTAÇÃO FUTURA · DADOS ILUSTRATIVOS</span>
+                  <span className="eyebrow">Implementação futura · dados ilustrativos</span>
                   <h2>Preço da arroba por praça</h2>
                 </div>
                 <span className="map-date">
@@ -662,7 +660,7 @@ export default function MarketPage() {
               <div className="quote-panel__mobile-handle" aria-hidden="true" />
               <div className="quote-panel__head">
                 <div>
-                  <span className="eyebrow">PRAÇA SELECIONADA · DADOS ILUSTRATIVOS</span>
+                  <span className="eyebrow">Praça selecionada · dados ilustrativos</span>
                   <h2>{selected.name}</h2>
                 </div>
                 <button

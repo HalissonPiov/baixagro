@@ -180,7 +180,7 @@ export default function LotAnimals({
     <section className="animals-tab">
       <div className="animals-heading">
         <div>
-          <span className="eyebrow">DADOS OPCIONAIS</span>
+          <span className="eyebrow">Dados opcionais</span>
           <h2>
             {withData} de {inStock.length} animais com dados individuais
           </h2>
@@ -793,7 +793,7 @@ function AnimalDetail({
             <section className="weighing-section" aria-labelledby={`pesagens-${animal.id}`}>
               <div className="detail-panel__heading">
                 <div>
-                  <span className="eyebrow">EVOLUÇÃO</span>
+                  <span className="eyebrow">Evolução</span>
                   <h2 id={`pesagens-${animal.id}`}>Pesagens</h2>
                 </div>
                 {!readonly && (

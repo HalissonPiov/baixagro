@@ -450,7 +450,7 @@ function RecordForm({ record }: { record?: RegistroDetalhe }) {
           <button type="button" className="back-link" onClick={() => navigate(detailUrl)}>
             ← {record ? `Voltar para ${record.identificacao}` : 'Voltar para o rebanho'}
           </button>
-          <span className="eyebrow">{editing ? `EDITAR ${noun.toUpperCase()}` : 'NOVO REGISTRO'}</span>
+          {editing && <span className="eyebrow">Editar {noun}</span>}
           <h1>{title}</h1>
           <p>Dados individuais são opcionais e não entram nos cálculos.</p>
         </header>
@@ -482,6 +482,10 @@ function RecordForm({ record }: { record?: RegistroDetalhe }) {
                 </li>
               ))}
             </ol>
+            {/* No celular os nomes das etapas não cabem na trilha: a etapa atual aparece por extenso. */}
+            <p className="stepper-caption" aria-hidden="true">
+              Etapa {stepIndex + 1} de {steps.length}: {steps[stepIndex]?.label}
+            </p>
 
             <AnimatePresence mode="wait">
               {step === 1 && !editing && (
@@ -934,7 +938,7 @@ function RecordForm({ record }: { record?: RegistroDetalhe }) {
                   animate={{ opacity: 1, x: 0 }}
                 >
                   <section className="form-section record-review">
-                    <span className="eyebrow">REVISE ANTES DE SALVAR</span>
+                    <span className="eyebrow">Revise antes de salvar</span>
                     <h2>{identification || 'Sem identificação'}</h2>
                     <ReviewList
                       items={[

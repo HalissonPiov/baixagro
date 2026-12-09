@@ -187,7 +187,7 @@ describe("Cadastro no rebanho (RF03, RN01)", () => {
     await user.click(screen.getByRole("button", { name: "Continuar" }));
     await user.click(await screen.findByRole("button", { name: "Revisar" }));
     expect(await screen.findByText(/2 de 3\s+preenchidos/)).toBeInTheDocument();
-    const revisao = within(screen.getByText("REVISE ANTES DE SALVAR").closest("section")!);
+    const revisao = within(screen.getByText("Revise antes de salvar").closest("section")!);
     expect(revisao.getByText("Animal #01")).toBeInTheDocument();
     expect(revisao.getByText("101")).toBeInTheDocument();
     expect(revisao.getByText("Mimosa")).toBeInTheDocument();
@@ -304,7 +304,7 @@ describe("Cadastro no rebanho (RF03, RN01)", () => {
     await user.upload(screen.getByLabelText("Arquivo da GTA"), gta);
     expect(screen.getByText("GTA 123.pdf")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Revisar" }));
-    const revisao = within((await screen.findByText("REVISE ANTES DE SALVAR")).closest("section")!);
+    const revisao = within((await screen.findByText("Revise antes de salvar")).closest("section")!);
     expect(revisao.getByText("GTA 123.pdf")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Cadastrar lote" }));
 
@@ -345,7 +345,7 @@ describe("Cadastro no rebanho (RF03, RN01)", () => {
     await user.click(screen.getByRole("checkbox", { name: /data aproximada/i }));
     await user.click(screen.getByRole("button", { name: "Continuar" }));
     await user.click(await screen.findByRole("button", { name: "Revisar" }));
-    const revisao = within((await screen.findByText("REVISE ANTES DE SALVAR")).closest("section")!);
+    const revisao = within((await screen.findByText("Revise antes de salvar")).closest("section")!);
     for (const texto of ["Mimoso", "0048", "Macho", "Nelore", "Nascimento na propriedade"]) {
       expect(revisao.getByText(texto)).toBeInTheDocument();
     }
@@ -418,7 +418,7 @@ describe("Edição de registro do rebanho (RF04, RN04)", () => {
     await screen.findByRole("heading", { level: 1, name: "Lote Safra 24" });
 
     expect(obterRegistro).toHaveBeenCalledWith("baixada", "lote-safra-24");
-    expect(screen.getByText("EDITAR LOTE")).toBeInTheDocument();
+    expect(screen.getByText("Editar lote")).toBeInTheDocument();
     expect(screen.getByLabelText("Identificação")).toHaveValue("Lote Safra 24");
     expect(screen.getByLabelText("Custo de aquisição (opcional)")).toHaveValue("41.800,00");
     expect(screen.getByText(/o modo e a quantidade não mudam na edição/i)).toBeInTheDocument();

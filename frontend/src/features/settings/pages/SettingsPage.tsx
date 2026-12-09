@@ -422,7 +422,6 @@ export default function SettingsPage() {
       <div className="settings-page settings-page--wide">
         <header className="section-heading">
           <div>
-            <span className="eyebrow">ORGANIZAÇÃO DA FAZENDA</span>
             <h1>Configurações</h1>
             <p>Conta, propriedade, parâmetros, pessoas.</p>
           </div>

@@ -716,7 +716,6 @@ export default function CostsPage() {
       <div className="costs-page">
         <header className="section-heading costs-heading">
           <div>
-            <span className="eyebrow">DINHEIRO BEM CUIDADO</span>
             <h1>Custos</h1>
             <p>Registre gastos e acompanhe o custo de cada lote.</p>
           </div>
@@ -1486,7 +1485,6 @@ function ReceiptsTab({
     <>
       <section className="gallery-toolbar">
         <div>
-          <span className="eyebrow">ARQUIVO DIGITAL</span>
           <h2>Suas notas em um só lugar</h2>
           <p>Fornecedor, autoria e lançamentos vinculados. Só os membros desta propriedade veem as fotos.</p>
         </div>
@@ -2569,7 +2567,7 @@ function ProjectionTab({ propertyId }: { propertyId: string }) {
     <>
       <section className="projection-hero">
         <div>
-          <span className="eyebrow">PROJEÇÃO · PRÓXIMOS {months} MESES</span>
+          <span className="eyebrow">Projeção dos próximos {months} meses</span>
           <h2>
             <i>R$</i> {decimal(Number(data.total))}
           </h2>
@@ -2665,7 +2663,7 @@ function ProjectionTab({ propertyId }: { propertyId: string }) {
           <section className="recurring-list" key={title}>
             <div className="detail-panel__heading">
               <div>
-                <span className="eyebrow">BASE DA PROJEÇÃO</span>
+                <span className="eyebrow">Base da projeção</span>
                 <h2>{title}</h2>
               </div>
             </div>
@@ -2783,7 +2781,6 @@ function CategoriesTab({
     <>
       <section className="gallery-toolbar">
         <div>
-          <span className="eyebrow">ORGANIZAÇÃO</span>
           <h2>Categorias de custo</h2>
           <p>Nomes das categorias, sem perder o histórico dos lançamentos.</p>
         </div>

@@ -1,0 +1,27 @@
+/*
+ * Formulários no celular: durante um registro, a tela é da tarefa.
+ * O menu inferior sai e os botões Voltar/Continuar ficam colados ao pé da tela,
+ * sem duas barras fixas empilhadas e sem saída acidental no meio do preenchimento.
+ */
+@media (max-width: 760px) {
+  .app-shell:has(.app-main .form-footer) .bottom-nav {
+    display: none;
+  }
+  .app-shell:has(.app-main .form-footer) .app-main .form-footer {
+    bottom: 0;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+.stepper-caption {
+  display: none;
+}
+@media (max-width: 760px) {
+  .stepper-caption {
+    color: var(--navy);
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    margin: calc(-1 * var(--space-2)) 0 var(--space-4);
+  }
+}

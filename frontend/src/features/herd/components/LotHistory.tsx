@@ -302,7 +302,7 @@ export function History({
     <section className="detail-panel full-panel">
       <div className="history-toolbar">
         <div>
-          <span className="eyebrow">TUDO EM ORDEM</span>
+          <span className="eyebrow">Tudo em ordem</span>
           <h2>Histórico do {individual ? 'animal' : 'lote'}</h2>
         </div>
         <label>

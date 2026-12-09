@@ -274,7 +274,6 @@ export default function LoginPage() {
           {view === 'form' && (
             <>
               <div className="login-heading">
-                <span className="eyebrow">BEM-VINDO</span>
                 <h2>{tab === 'login' ? 'Entre na sua fazenda' : 'Comece a cuidar dos números'}</h2>
                 <p>
                   {tab === 'login'
@@ -605,7 +604,6 @@ function SupportView({
       <div className="support-view__icon" aria-hidden="true">
         {icon}
       </div>
-      <span className="eyebrow">SUA CONTA</span>
       <h2>{title}</h2>
       <p>{text}</p>
       <div className="form-stack">{children}</div>

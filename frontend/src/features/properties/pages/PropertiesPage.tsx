@@ -237,7 +237,6 @@ export default function PropertiesPage() {
       <main className="properties-content">
         <div className="page-title-row">
           <div>
-            <span className="eyebrow">SEU CAMPO</span>
             <h1>Minhas propriedades</h1>
             <p>Escolha onde você quer trabalhar hoje.</p>
           </div>
@@ -268,7 +267,6 @@ export default function PropertiesPage() {
             <div className="organic-property-empty" aria-hidden="true">
               <Building2 />
             </div>
-            <span className="eyebrow">VAMOS COMEÇAR</span>
             <h2>Cadastre sua primeira propriedade</h2>
             <p>
               Adicione a fazenda ou o sítio onde você trabalha para começar a acompanhar o rebanho.

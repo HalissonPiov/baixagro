@@ -152,7 +152,7 @@ describe("Detalhe do lote: vendas e margens (pacote 7)", () => {
     await abrir("lote-safra-24", "Lote Safra 24", "?aba=vendas");
 
     expect(listarVendas).toHaveBeenCalledWith("baixada", "lote-safra-24");
-    const venda = (await screen.findByText("VENDA EM 28/10/2026")).closest("section") as HTMLElement;
+    const venda = (await screen.findByText("Venda em 28/10/2026")).closest("section") as HTMLElement;
     expect(within(venda).getByText(/custo alocado/i)).toBeInTheDocument();
     expect(within(venda).getByText("Margem líquida")).toBeInTheDocument();
     expect(within(venda).getByText(/animais #32/)).toBeInTheDocument();

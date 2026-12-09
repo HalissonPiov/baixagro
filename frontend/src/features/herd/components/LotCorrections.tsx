@@ -64,7 +64,7 @@ export default function LotCorrections({
     <section className="lot-corrections" aria-labelledby="lot-corrections-title">
       <div className="detail-panel__heading">
         <div>
-          <span className="eyebrow">RN05 · REGISTRO DE AUDITORIA</span>
+          <span className="eyebrow">Histórico de correções</span>
           <h2 id="lot-corrections-title">Correções com justificativa</h2>
         </div>
       </div>

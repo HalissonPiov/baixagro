@@ -559,7 +559,7 @@
   font-size: 12px;
 }
 .lot-numbers small {
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.45;
 }
 @media (max-width: 1180px) {

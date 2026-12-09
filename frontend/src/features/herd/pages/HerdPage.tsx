@@ -173,9 +173,8 @@ export default function HerdPage() {
       <div className="herd-page">
         <header className="section-heading">
           <div>
-            <span className="eyebrow">SEU GADO</span>
             <h1>Rebanho</h1>
-            <p>Lotes e animais da propriedade ativa, sem misturar fazendas.</p>
+            <p>Os lotes e animais desta fazenda.</p>
           </div>
           <div className="herd-heading-actions">
             {pasturesOn && (

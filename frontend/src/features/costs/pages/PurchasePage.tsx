@@ -427,7 +427,6 @@ export default function PurchasePage() {
             <ArrowLeft aria-hidden="true" /> Voltar para custos
           </button>
           <div>
-            <span className="eyebrow">NOVA COMPRA</span>
             <h1>Registrar compra</h1>
             <p>Da nota ao custo do lote, sem complicação.</p>
           </div>
@@ -681,9 +680,8 @@ function SourceChoice({ onChoose }: { onChoose: (source: Source) => void }) {
   return (
     <section className="source-choice">
       <div className="source-choice__intro">
-        <span className="eyebrow">COMO QUER COMEÇAR?</span>
-        <h2>A nota ajuda você a guardar cada detalhe</h2>
-        <p>Escolha uma opção. Você poderá revisar tudo antes de salvar.</p>
+        <h2>Como quer registrar?</h2>
+        <p>Com a foto da nota, os detalhes ficam guardados. Você revisa tudo antes de salvar.</p>
       </div>
       <div className="source-grid">
         <button className="source-card source-card--featured" onClick={() => onChoose('camera')}>
@@ -724,13 +722,6 @@ function SourceChoice({ onChoose }: { onChoose: (source: Source) => void }) {
           <small>Só os membros desta propriedade veem as fotos das notas.</small>
         </span>
       </div>
-      <button className="auto-read" disabled>
-        <ScanLine aria-hidden="true" />
-        <span>
-          <strong>Ler nota automaticamente</strong>
-          <small>Em breve</small>
-        </span>
-      </button>
     </section>
   )
 }
@@ -1215,17 +1206,6 @@ function ItemsStep({
           </span>
           <em>Isso não impede salvar</em>
         </div>
-      )}
-      {hasPhoto && (
-      <section className="bill-section bill-section--disabled">
-        <button disabled aria-disabled="true">
-          <span>
-            <strong>Boleto desta nota</strong>
-            <small>Registrar o boleto pela linha digitável</small>
-          </span>
-          <b>Em breve</b>
-        </button>
-      </section>
       )}
       <div className="form-footer">
         <Button variant="ghost" onClick={onBack}>
@@ -1824,7 +1804,7 @@ function Success({
       <span>
         <Check aria-hidden="true" />
       </span>
-      <div className="eyebrow">COMPRA SALVA</div>
+      <div className="eyebrow">Compra salva</div>
       <h2>Tudo certo por aqui</h2>
       <p>
         O custo de <strong>{money(total)}</strong> já entrou em {destinations.join(' e ')}.

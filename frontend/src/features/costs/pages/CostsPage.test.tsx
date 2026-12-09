@@ -671,7 +671,7 @@ describe("Custos — recorrência (A7: RF13, RN14)", () => {
 describe("Custos — projeção de saídas (A8: RF19)", () => {
   async function abrirProjecao(query = "") {
     const tela = await abrir(`?aba=projecao${query}`);
-    await screen.findByText(/projeção · próximos/i);
+    await screen.findByText(/projeção dos próximos/i);
     return tela;
   }
 

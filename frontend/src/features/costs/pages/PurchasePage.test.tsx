@@ -432,7 +432,7 @@ describe("Registrar compra — com a foto da nota (RF09, RNF06, RNF07)", () => {
 
   async function abrirEscolha() {
     const tela = renderRoute(compra);
-    await screen.findByRole("heading", { name: /a nota ajuda você a guardar cada detalhe/i });
+    await screen.findByRole("heading", { name: /como quer registrar\?/i });
     return tela;
   }
 
@@ -447,7 +447,8 @@ describe("Registrar compra — com a foto da nota (RF09, RNF06, RNF07)", () => {
     expect(screen.getByRole("button", { name: /tirar foto da nota/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /escolher da galeria/i })).toBeInTheDocument();
     expect(screen.getByText(/só os membros desta propriedade veem as fotos das notas/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /ler nota automaticamente/i })).toBeDisabled();
+    // Leitura automática ainda não existe: a opção não aparece, para não confundir.
+    expect(screen.queryByText(/ler nota automaticamente/i)).not.toBeInTheDocument();
     // A câmera do celular abre direto pelo campo com capture.
     expect(screen.getByLabelText("Tirar foto da nota com a câmera")).toHaveAttribute("capture", "environment");
   });
@@ -514,7 +515,7 @@ describe("Registrar compra — com a foto da nota (RF09, RNF06, RNF07)", () => {
     await user.upload(screen.getByLabelText("Escolher a foto da nota na galeria"), foto);
 
     expect(await screen.findByText("Escolha uma foto em JPEG, PNG ou WebP.")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /a nota ajuda você a guardar cada detalhe/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /como quer registrar\?/i })).toBeInTheDocument();
   });
 
   it("refazer volta à escolha e descarta a foto", async () => {
@@ -524,7 +525,7 @@ describe("Registrar compra — com a foto da nota (RF09, RNF06, RNF07)", () => {
     // Há "Refazer" ao lado da foto e na etapa; os dois descartam a foto.
     await user.click(screen.getAllByRole("button", { name: /refazer/i }).at(-1)!);
 
-    expect(await screen.findByRole("heading", { name: /a nota ajuda você a guardar cada detalhe/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /como quer registrar\?/i })).toBeInTheDocument();
   });
 });
 
@@ -620,7 +621,7 @@ describe("Registrar compra — resiliência (A14: RNF10)", () => {
     vi.mocked(listarRegistros).mockResolvedValueOnce(registrosComId());
     vi.mocked(registrarNota).mockRejectedValueOnce(new ApiError("Sem conexão com o servidor.", 0));
     const tela = renderRoute(compra);
-    await screen.findByRole("heading", { name: /a nota ajuda você a guardar cada detalhe/i });
+    await screen.findByRole("heading", { name: /como quer registrar\?/i });
     const { user } = tela;
     await user.upload(screen.getByLabelText("Escolher a foto da nota na galeria"), foto);
     await screen.findByRole("heading", { name: /confira a foto/i });

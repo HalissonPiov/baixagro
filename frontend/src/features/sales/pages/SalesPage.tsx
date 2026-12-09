@@ -311,7 +311,6 @@ export default function SalesPage() {
       <div className="sales-page">
         <header className="section-heading">
           <div>
-            <span className="eyebrow">NEGOCIAÇÃO EM ARROBAS</span>
             <h1>Vendas</h1>
             <p>Registre vendas e acompanhe a margem de cada lote.</p>
           </div>
@@ -678,7 +677,7 @@ function RegisteredSales({
             <div className="detail-sale-heading">
               <span>
                 <small>
-                  {detail.lot.toUpperCase()} · {detail.buyer}
+                  {detail.lot} · {detail.buyer}
                 </small>
                 <strong>
                   {detail.heads} animais · {decimal(detail.arrobas)} @
@@ -1535,7 +1534,7 @@ function RegisterSale({
             </section>
           </div>
           <aside className="sale-live-card" aria-label="Resumo ao vivo">
-            <span className="eyebrow">RESUMO AO VIVO</span>
+            <span className="eyebrow">Resumo ao vivo</span>
             <h2>{signed(result.netMargin)}</h2>
             <p>Margem líquida</p>
             <MarginLabel balance={remaining} hasSale onHelp={() => setHelpOpen(true)} />
@@ -1709,7 +1708,7 @@ function RegisterShell({
             <X aria-hidden="true" />
           </button>
           <div>
-            <span className="eyebrow">VENDA EM ARROBAS · PASSO {step} DE 2</span>
+            <span className="eyebrow">Passo {step} de 2</span>
             <h2 id="register-sale-title">{title}</h2>
           </div>
           <div className="stepper-mini" aria-hidden="true">
@@ -1959,7 +1958,7 @@ function Simulator({
       <aside className="simulation-output">
         <b className="simulation-seal">Estimativa — não altera os dados.</b>
         <span className="eyebrow">
-          CENÁRIO EM {shown ? decimal(Number(shown.arrobas)) : '—'} @ · {dateLabel}
+          Cenário com {shown ? decimal(Number(shown.arrobas)) : '—'} @ · {dateLabel}
         </span>
         <h2>Venda prevista</h2>
         {failure && (

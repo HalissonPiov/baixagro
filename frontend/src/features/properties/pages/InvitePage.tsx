@@ -217,7 +217,7 @@ export default function InvitePage() {
           <div className="invite-property__logo">
             <img src={property.logo} width={96} height={96} alt={`Logo da ${property.name}`} />
           </div>
-          <span className="eyebrow">CONVITE PARA UMA PROPRIEDADE</span>
+          <span className="eyebrow">Convite para uma propriedade</span>
           <h1>
             Ana Batista convidou você para a {property.name} como {role}.
           </h1>
