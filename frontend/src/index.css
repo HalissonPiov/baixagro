@@ -1187,9 +1187,12 @@ button:disabled {
   position: relative;
   z-index: 1;
 }
+/* O SVG tem 20/300 da altura de respiro à esquerda: a margem negativa alinha o
+   símbolo à borda do título. */
 .brand-panel__content .brand {
-  height: 72px;
-  margin-bottom: 82px;
+  height: 108px;
+  margin-bottom: 64px;
+  margin-left: calc(108px * -20 / 300);
 }
 .brand-panel h1 {
   font-size: clamp(52px, 5vw, 78px);
@@ -2319,9 +2322,9 @@ button:disabled {
     width: 100%;
   }
   .brand-panel__content .brand {
-    margin-bottom: 30px;
-    transform: scale(0.8);
-    transform-origin: left center;
+    height: 72px;
+    margin-bottom: 24px;
+    margin-left: calc(72px * -20 / 300);
   }
   .brand-panel h1 {
     font-size: 42px;
