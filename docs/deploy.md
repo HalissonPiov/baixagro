@@ -3,7 +3,7 @@
 Decisão e motivos da hospedagem gratuita: [ADR 0008](adr/0008-fotos-no-banco-e-hospedagem-gratuita.md).
 
 ```
-Navegador ──> baixagro-web (Render, estático) ──rewrite──> baixagro-api (Render, Docker) ──> Neon (PostgreSQL)
+Navegador ──> baixagro (Render, estático) ──rewrite──> baixagro-api (Render, Docker) ──> Neon (PostgreSQL)
               mesma origem: /auth, /properties, /health                                  │   dados + fotos (bytea)
                                                                                          └──> Brevo (e-mail)
 ```
@@ -25,25 +25,25 @@ Nenhuma credencial fica no repositório. Os campos abaixo são preenchidos no pa
 ## 3. Render (Blueprint)
 
 1. **New > Blueprint** e aponte para este repositório (branch `main`). O `render.yaml` cria
-   `baixagro-api` e `baixagro-web`, no plano **Free**.
+   `baixagro-api` e `baixagro`, no plano **Free**.
 2. Preencha as variáveis de `baixagro-api`:
 
    | Variável | Valor |
    | --- | --- |
    | `DATABASE_URL` | connection string do passo 1 |
-   | `FRONTEND_ORIGINS` | `https://baixagro-web.onrender.com` (sem barra no final) |
+   | `FRONTEND_ORIGINS` | `https://baixagro.onrender.com` (sem barra no final) |
    | `PUBLIC_URL` | o mesmo endereço do front-end (links dos e-mails) |
    | `BREVO_API_KEY` | chave do passo 2 |
    | `SMTP_FROM` | remetente validado no passo 2 |
    | `SECRET_KEY` | gerada pela Render |
 
 3. Se a Render acrescentar sufixo ao nome da API (ex.: `baixagro-api-x1y2`), ajuste os `destination`
-   das rotas em `render.yaml` (ou em **baixagro-web > Redirects/Rewrites**).
+   das rotas em `render.yaml` (ou em **baixagro > Redirects/Rewrites**).
 4. A API roda `alembic upgrade head` ao subir: o esquema é criado sozinho no banco vazio.
 
 ## 4. Verificação depois do deploy
 
-1. `https://baixagro-web.onrender.com/health` responde `ok` (passa pelo rewrite).
+1. `https://baixagro.onrender.com/health` responde `ok` (passa pelo rewrite).
 2. Cadastre-se, entre e **espere 16 minutos**: a sessão deve renovar sem pedir login. Isso prova que o
    cookie de refresh atravessa o rewrite (ADR 0001).
 3. Peça "Esqueci minha senha" e confira se o e-mail chega com o link do `PUBLIC_URL`.

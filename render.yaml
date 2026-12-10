@@ -1,5 +1,5 @@
 # Blueprint da Render (plano gratuito) do Baixagro. Passo a passo em docs/deploy.md.
-# Cria dois serviços: baixagro-api (FastAPI em Docker) e baixagro-web (React estático).
+# Cria dois serviços: baixagro-api (FastAPI em Docker) e baixagro (React estático).
 # Os valores marcados com "sync: false" são pedidos no painel da Render na criação:
 # nenhuma credencial fica neste arquivo.
 services:
@@ -29,7 +29,7 @@ services:
         sync: false
       # Endereço do front-end, sem barra no final. Com os rewrites a API é chamada na mesma
       # origem, mas a origem fica liberada por segurança.
-      # Ex.: https://baixagro-web.onrender.com (ou o domínio próprio).
+      # Ex.: https://baixagro.onrender.com (ou o domínio próprio).
       - key: FRONTEND_ORIGINS
         sync: false
       # Endereço do app nos links dos e-mails de recuperação de senha (RF02).
@@ -45,7 +45,7 @@ services:
         sync: false
 
   - type: web
-    name: baixagro-web
+    name: baixagro
     runtime: static
     rootDir: frontend
     # O corepack não grava em /usr/bin no build da Render (sistema de arquivos somente leitura).
